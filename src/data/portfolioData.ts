@@ -1,10 +1,13 @@
-import { SkillItem, Project, Experience, Education, CertificationGoal, DataSample } from '../types';
+import { CvSkillGroup, Project, Experience, Education, DataSample } from '../types';
 
 export const PERSONAL_INFO = {
-  name: 'Mame Assane Ndoye',
-  title: 'Étudiant en Statistique & Informatique Décisionnelle (SID)',
-  subTitle: 'Futur spécialiste en analyse de données, technologies web et intégration avancée de l\'IA',
-  location: 'Colobane, 11241 Dakar, Sénégal',
+  firstName: 'Mame Assane',
+  lastName: 'NDOYE',
+  name: 'Mame Assane NDOYE',
+  cvHeadline: 'Étudiant en informatique décisionnelle | Recherche un stage de data analyst',
+  headlineTag: 'Double Licence SIMAC & SID · Données · Systèmes · Cybersécurité',
+  location: 'Colobane, Dakar',
+  cityCountry: 'Dakar, Sénégal',
   email: 'mameassanendoye@gmail.com',
   phone: '+221785265828',
   phoneDisplay: '+221 78 526 58 28',
@@ -12,378 +15,284 @@ export const PERSONAL_INFO = {
   publicAppUrl: 'https://assaneportfolio.netlify.app',
   portraitImage: '/photo_mame_assane.jpeg',
   cvPdfUrl: '/cv_mame_assane_ndoye.pdf',
-  analyticsImage: '/src/assets/images/project_data_analytics_1793071630117.jpg',
-  status: 'Recherche active de stage ou opportunité junior',
-  availability: 'Immédiate · Présentiel à Dakar ou Télétravail',
-  bio: `Étudiant en Licence 2 Statistique et Informatique Décisionnelle (SID) à l'EMIA (Liberté 6, Dakar), j'ai validé ma première année universitaire et poursuis mon cursus avec rigueur. J'ai également un parcours universitaire en Mathématiques, Physique et Informatique (UCAD) et en Cybersécurité à l'UNCHK. Mon objectif est de combiner la rigueur mathématique des statistiques avec le développement informatique et une utilisation très poussée des outils d'Intelligence Artificielle pour créer des solutions numériques fiables et éclairer la prise de décision.`,
-  strengths: [
-    { label: 'Utilisation très poussée de l\'IA', desc: 'Maîtrise avancée des outils d\'IA générative pour accélérer l\'analyse de données, le code, l\'automatisation et la recherche de solutions.' },
-    { label: 'Esprit d\'analyse & rigueur mathématique', desc: 'Formation en MPI (UCAD) et Statistique Décisionnelle (EMIA) appliquée aux données concrètes.' },
-    { label: 'Pédagogie & transmission', desc: 'Professeur particulier de mathématiques (1 an et 5 mois) accompagnant des élèves de collège et lycée.' },
-    { label: 'Sens des responsabilités & leadership', desc: 'Responsable de la section junior de Vovinam Viet Vo Dao (Gendarmerie Nationale) encadrant 50 jeunes depuis plus de 3 ans.' }
-  ]
+  cvDownloadFilename: 'CV_Mame_Assane_Ndoye.pdf',
+  profileParagraph: `Étudiant en double licence en Sciences Informatiques et Mathématiques de la Cybersécurité (SIMAC) et en Statistique et Informatique Décisionnelle (SID). Je possède des connaissances en statistiques, programmation Python et bases de données, ainsi qu'une bonne maîtrise des outils bureautiques. Curieux, rigoureux et désireux d'apprendre, je recherche un stage afin de mettre en pratique mes acquis et d'acquérir une première expérience professionnelle.`,
+  focusAxes: [
+    {
+      index: '01',
+      title: 'Données & Informatique Décisionnelle',
+      detail: 'Analyse et traitement de données, statistiques descriptives et inférentielles, sondage et techniques d\'enquête, Excel et SQL.',
+    },
+    {
+      index: '02',
+      title: 'Cybersécurité & Mathématiques',
+      detail: 'Double cursus SIMAC à l\'UN-CHK alliant fondements mathématiques, sciences informatiques et enjeux de sécurité des systèmes.',
+    },
+    {
+      index: '03',
+      title: 'Systèmes & Programmation',
+      detail: 'Bonne maîtrise des environnements Windows et Linux, programmation en Python, C/C++, R, SQL, HTML et CSS.',
+    },
+    {
+      index: '04',
+      title: 'Outils Modernes & Déploiement',
+      detail: 'Chaîne de travail avec Git, GitHub, Netlify, suite Microsoft Office (Excel, Word, PowerPoint) et Google AI Studio.',
+    },
+  ],
+  languages: [
+    { name: 'Français', level: 'Bilingue' },
+    { name: 'Anglais', level: 'Niveau B2' },
+  ],
 };
 
-export const SKILLS_DATA: SkillItem[] = [
-  // IA & Outils avancés (Placé en tête pour valoriser la maîtrise poussée de l'IA)
+export const EDUCATION_DATA: Education[] = [
   {
-    name: 'Utilisation poussée de l\'IA générative',
-    level: 'pratique',
-    levelLabel: 'Maîtrise très poussée · Utilisation quotidienne',
-    description: 'Prompt engineering avancé, raisonnement assisté par l\'IA, automatisation des tâches complexes, débogage et accélération du développement et de l\'analyse statistique.',
-    category: 'tools'
-  },
-
-  // Web Development
-  {
-    name: 'HTML5 & CSS3',
-    level: 'pratique',
-    levelLabel: 'Pratique solide',
-    description: 'Structure sémantique, intégration de maquettes réactives et conformes aux standards ergonomiques actuels.',
-    category: 'web'
+    id: 'simac-unchk',
+    index: '01',
+    degree: 'Licence 2 en Sciences Informatiques et Mathématiques de la Cybersécurité (SIMAC)',
+    shortDegree: 'Licence 2 SIMAC',
+    institution: 'Université numérique Cheikh Hamidou KANE (UN-CHK)',
+    shortInstitution: 'UN-CHK',
+    location: 'Dakar, Sénégal',
+    period: 'En cours',
+    description: 'Formation universitaire dédiée aux sciences informatiques, aux mathématiques appliquées et aux fondements de la cybersécurité.',
   },
   {
-    name: 'JavaScript (ES6+)',
-    level: 'notion',
-    levelLabel: 'Notions à approfondir',
-    description: 'Manipulation du DOM, événements interactifs et logique procédurale en cours de consolidation.',
-    category: 'web'
+    id: 'sid-emia',
+    index: '02',
+    degree: 'Licence 2 en Statistique et Informatique Décisionnelle (SID)',
+    shortDegree: 'Licence 2 SID',
+    institution: 'Université Africaine des Sciences et Technologies (EMIA)',
+    shortInstitution: 'EMIA',
+    location: 'Dakar, Sénégal',
+    period: 'En cours',
+    keyCourses: 'Statistiques, Bases de données relationnelles, Python, Excel, Sondage et techniques d\'enquête, langage C / C++',
+    description: 'Formation orientée analyse quantitative, exploitation de bases de données relationnelles et informatique décisionnelle.',
   },
   {
-    name: 'Création de sites web simples',
-    level: 'pratique',
-    levelLabel: 'Pratique solide',
-    description: 'Conception de sites vitrines réactifs, lisibles et adaptés au mobile.',
-    category: 'web'
+    id: 'bac-s2',
+    index: '03',
+    degree: 'Baccalauréat scientifique – Série S2',
+    shortDegree: 'Baccalauréat Série S2',
+    institution: 'Lycée Blaise Diagne',
+    shortInstitution: 'Lycée Blaise Diagne',
+    location: 'Dakar, Sénégal',
+    period: '2024',
+    description: 'Diplôme d\'études secondaires scientifiques (Série S2) obtenu à Dakar.',
   },
-
-  // Statistics & Data
-  {
-    name: 'Statistique descriptive',
-    level: 'pratique',
-    levelLabel: 'Pratique académique solide',
-    description: 'Mesures de tendance centrale (moyenne, médiane), dispersion (variance, écart-type), quartiles et visualisations.',
-    category: 'stats'
-  },
-  {
-    name: 'Visualisation & Aide à la décision',
-    level: 'pratique',
-    levelLabel: 'Pratique appliquée',
-    description: 'Conception de graphiques clairs et de synthèses décisionnelles orientées vers l\'action.',
-    category: 'stats'
-  },
-  {
-    name: 'Bases de données & SQL',
-    level: 'notion',
-    levelLabel: 'Notions débutantes (SQL)',
-    description: 'Modèle relationnel, création de tables et requêtes d\'interrogation de base (SELECT, WHERE, JOIN).',
-    category: 'stats'
-  },
-  {
-    name: 'Notions d\'analyse de données',
-    level: 'notion',
-    levelLabel: 'Notions étudiées',
-    description: 'Exploration d\'échantillons, corrélations simples et formulation d\'hypothèses.',
-    category: 'stats'
-  },
-
-  // Programming & Algorithms
-  {
-    name: 'Python',
-    level: 'notion',
-    levelLabel: 'Bases étudiées · Pratique à renforcer',
-    description: 'Variables, boucles, structures de données et scripts d\'analyse numérique.',
-    category: 'programming'
-  },
-  {
-    name: 'Langages C & C++',
-    level: 'notion',
-    levelLabel: 'Bases étudiées · Pratique à renforcer',
-    description: 'Algorithmique impérative, gestion de mémoire, pointeurs et modularité.',
-    category: 'programming'
-  },
-  {
-    name: 'PHP & Java',
-    level: 'notion',
-    levelLabel: 'Premières notions académiques',
-    description: 'Bases de la programmation orientée objet et logique serveur.',
-    category: 'programming'
-  },
-
-  // Systems & Tools
-  {
-    name: 'Installation & Maintenance Windows / Logiciels',
-    level: 'pratique',
-    levelLabel: 'Pratique avérée',
-    description: 'Déploiement d\'OS, diagnostic de problèmes matériels et logiciels, composants informatiques, dépannage Wi-Fi & réseau, machines virtuelles.',
-    category: 'systems'
-  },
-  {
-    name: 'Cisco Packet Tracer',
-    level: 'pratique',
-    levelLabel: 'Pratique de simulation (à réactualiser)',
-    description: 'Simulation de topologies, adressage IP et découverte des équipements réseau.',
-    category: 'systems'
-  },
-  {
-    name: 'Réseaux & Protocoles fondamentaux',
-    level: 'notion',
-    levelLabel: 'Notions étudiées',
-    description: 'Modèles OSI/TCP-IP, sous-réseaux, DHCP et routage de base.',
-    category: 'systems'
-  },
-  {
-    name: 'Visual Studio Code & Outils Bureautiques',
-    level: 'pratique',
-    levelLabel: 'Pratique quotidienne',
-    description: 'VS Code, Microsoft Word (rédaction de rapports structurés), PowerPoint.',
-    category: 'tools'
-  }
 ];
 
-export const PROJECTS_DATA: Project[] = [
+export const CV_SKILLS: CvSkillGroup[] = [
   {
-    id: 'portfolio-web',
-    title: 'Site Web Personnel & Portfolio Professionnel',
-    category: 'web',
-    categoryLabel: 'Développement Web',
-    status: 'functional',
-    statusLabel: 'Terminé & Déployé',
-    summary: 'Conception intégrale d\'un portfolio moderne, fluide, compact et responsive pour valoriser mon profil auprès des recruteurs.',
-    problem: 'Disposer d\'un simple CV textuel ne permet pas de démontrer concrètement ses compétences numériques et sa rigueur méthodologique.',
-    objective: 'Créer une interface web moderne avec lien public permanent, respectant les normes ergonomiques et de rapidité de chargement.',
-    technologies: ['HTML5', 'CSS3', 'Tailwind CSS', 'TypeScript', 'React'],
-    features: [
-      'Interface épurée et condensée avec photo réelle et CV PDF téléchargeable',
-      'Module interactif d\'analyse statistique embarqué directement dans l\'interface',
-      'Consultation et téléchargement instantané du CV PDF officiel',
-      'Guide transparent d\'hébergement et de partage pour Connect Emploi'
+    id: 'analytics',
+    index: '01',
+    title: 'Analyse de données et informatique décisionnelle',
+    shortTitle: 'Analyse & Décisionnel',
+    summaryText: 'Analyse et traitement de données, statistiques descriptives et inférentielles, Excel, SQL, conception et manipulation de bases de données relationnelles.',
+    items: [
+      'Analyse et traitement de données',
+      'Statistiques descriptives et inférentielles',
+      'Microsoft Excel appliqué à l\'analyse',
+      'SQL, conception et manipulation de bases de données relationnelles',
     ],
-    learnings: 'Maîtrise du responsive design moderne, optimisation de la hiérarchie visuelle et clarté du positionnement professionnel.'
+    accentVariant: 'bordeaux',
   },
   {
-    id: 'data-lab-stats',
-    title: 'Laboratoire Interactif d\'Analyse Statistique & Décisionnelle',
-    category: 'stats',
-    categoryLabel: 'Statistiques & Décisionnel',
-    status: 'functional',
-    statusLabel: 'Interactif & Fonctionnel',
-    interactiveDemoId: 'demo-interactive-stats',
-    image: '/src/assets/images/project_data_analytics_1793071630117.jpg',
-    summary: 'Application interactive embarquée calculant dynamiquement les indicateurs descriptifs clés (moyenne, médiane, dispersion) avec visualisations instantanées.',
-    problem: 'La statistique descriptive reste abstraite sans visualisation concrète permettant d\'interpréter immédiatement les chiffres.',
-    objective: 'Offrir une démonstration dynamique en direct sur des jeux d\'échantillons réalistes avec calculs mathématiques réactifs.',
-    technologies: ['Statistique descriptive', 'Calcul vectoriel', 'Visualisation SVG', 'TypeScript'],
-    features: [
-      'Calcul automatique en temps réel : Moyenne (x̄), Médiane (Me), Écart-type (σ), Quartiles (Q1, Q3)',
-      'Histogramme de fréquences dynamique avec mise en valeur de la moyenne',
-      'Synthèse décisionnelle générée automatiquement selon les résultats'
+    id: 'programming',
+    index: '02',
+    title: 'Programmation',
+    shortTitle: 'Programmation',
+    summaryText: 'Python, C/C++, HTML, CSS, R, SQL.',
+    items: [
+      'Python (traitement de données et algorithmique)',
+      'Langages C / C++',
+      'R et SQL pour l\'analyse et les requêtes',
+      'HTML et CSS pour le développement web',
     ],
-    learnings: 'Implémentation algorithmique rigoureuse des formules statistiques et restitution visuelle accessible.'
+    accentVariant: 'cream',
   },
   {
-    id: 'mini-projet-stat-descriptive',
-    title: 'Étude Empirique de Statistique Descriptive Appliquée',
-    category: 'stats',
-    categoryLabel: 'Statistiques & Données',
-    status: 'in_progress',
-    statusLabel: 'En cours de finalisation',
-    summary: 'Analyse méthodique d\'une série statistique bivariée afin d\'évaluer la relation entre temps d\'étude et performance académique.',
-    problem: 'Évaluer quantitativement si l\'investissement horaire mesuré présente une corrélation forte avec les résultats observés.',
-    objective: 'Construire un dossier complet comprenant nuage de points, droite de régression linéaire et interprétation des résidus.',
-    technologies: ['Statistique bivariée', 'Coefficient de Pearson', 'Python', 'Rapport d\'analyse'],
-    features: [
-      'Nettoyage et structuration des données d\'échantillon',
-      'Calcul des coefficients de corrélation et ajustement linéaire',
-      'Rédaction d\'une note synthétique d\'aide à la décision'
+    id: 'os',
+    index: '03',
+    title: 'Systèmes d\'exploitation',
+    shortTitle: 'Systèmes (OS)',
+    summaryText: 'Windows et Linux (bonne maîtrise).',
+    items: [
+      'Environnement Windows (bonne maîtrise)',
+      'Environnement Linux (bonne maîtrise)',
     ],
-    learnings: 'Rigueur dans la manipulation des séries statistiques et distinction nette entre corrélation et causalité.'
+    accentVariant: 'sand',
   },
   {
-    id: 'gestion-vovinam-app',
-    title: 'Outil de Suivi des Cotisations & Présences pour Club Sportif',
-    category: 'app',
-    categoryLabel: 'Solutions Numériques',
-    status: 'concept',
-    statusLabel: 'Projet en préparation',
-    summary: 'Application numérique légère répondant au besoin réel d\'encadrement des 50 élèves de la section junior de Vovinam Viet Vo Dao à Dakar.',
-    problem: 'La gestion manuelle papier des cotisations et des présences hebdomadaires entraîne des pertes de temps et des risques d\'erreurs.',
-    objective: 'Créer un outil simple et rapide pour enregistrer les présences par séance et éditer un état financier mensuel transparent.',
-    technologies: ['HTML / CSS', 'JavaScript', 'Modélisation relationnelle'],
-    features: [
-      'Fiche adhérent synthétique (grade, contact, statut)',
-      'Pointage rapide des présences par séance',
-      'Suivi clair des cotisations mensuelles acquittées'
+    id: 'tools',
+    index: '04',
+    title: 'Outils',
+    shortTitle: 'Outils & Workflow',
+    summaryText: 'Git, GitHub, Netlify, Microsoft Excel, Microsoft Word et Microsoft PowerPoint, Google AI studio.',
+    items: [
+      'Git, GitHub et déploiement Netlify',
+      'Microsoft Excel, Microsoft Word et Microsoft PowerPoint',
+      'Google AI Studio',
     ],
-    learnings: 'Conception axée sur l\'usage terrain et la simplification des tâches administratives répétitives.'
-  }
+    accentVariant: 'ink',
+  },
 ];
 
 export const EXPERIENCES_DATA: Experience[] = [
   {
-    id: 'vovinam',
-    role: 'Responsable section Junior (3 ans et 2 mois)',
-    organization: 'Vovinam Viet Vo Dao — Gendarmerie Nationale · Volontariat, Dakar',
-    period: 'Depuis 01/2023 · En cours',
-    location: 'Dakar, Sénégal',
-    summary: 'Encadrement hebdomadaire de près de 50 enfants et adolescents, maintien du cadre disciplinaire, sécurité et gestion administrative des cotisations.',
+    id: 'enseignant-particulier',
+    index: '01',
+    role: 'Enseignant particulier – Mathématiques et Physique-Chimie',
+    period: 'Expérience pédagogique',
+    organization: 'Accompagnement individuel · Collège & Lycée',
+    summary: 'Accompagnement pédagogique de 10 à 15 élèves de collège et de lycée, avec suivi individuel et adaptation méthodologique.',
     missions: [
-      'Encadrement technique, physique et pédagogique régulier de 50 jeunes pratiquants.',
-      'Planification et coordination des séances d\'entraînement.',
-      'Suivi rigoureux des présences, des règles de sécurité et de l\'éthique martiale.',
-      'Gestion administrative et suivi de la trésorerie des cotisations (caisse, reddition aux tuteurs).'
+      'Accompagnement pédagogique de 10 à 15 élèves de collège et de lycée.',
+      'Conception et adaptation d\'exercices selon les difficultés et les besoins de chaque élève.',
+      'Suivi individuel de la progression et explication de notions scientifiques complexes.',
     ],
-    keyStrengths: [
-      'Leadership et autorité bienveillante auprès des jeunes (3+ années)',
-      'Rigueur d\'organisation et sens élevé des responsabilités',
-      'Communication claire avec les parents et la hiérarchie'
-    ]
   },
   {
-    id: 'tutorat-maths',
-    role: 'Professeur particulier de mathématiques (1 an et 5 mois)',
-    organization: 'Freelance · Dakar',
-    period: 'Depuis 10/2024 · En cours',
-    location: 'Dakar, Sénégal',
-    summary: 'Accompagnement individualisé d\'élèves du secondaire (classes de 4ème, 3ème et Seconde) en mathématiques.',
+    id: 'encadrement-vovinam',
+    index: '02',
+    role: 'Encadrement sportif – Vovinam Viet Vo Dao',
+    period: 'Depuis 2024',
+    organization: 'Activités sportives · Enfants & Adolescents',
+    summary: 'Encadrement d\'enfants et adolescents à travers l\'organisation, l\'animation des séances sportives et la coordination administrative.',
     missions: [
-      'Diagnostic des lacunes et plan de travail adapté à chaque élève.',
-      'Préparation d\'exercices ciblés et explication intuitive des théorèmes.',
-      'Préparation méthodique aux examens (BFEM, devoirs surveillés).',
-      'Développement de l\'esprit d\'analyse et de la rigueur de raisonnement.'
+      'Encadrement d\'enfants et adolescents à travers l\'organisation et l\'animation des activités sportives.',
+      'Participation à la coordination des séances, au suivi des participants et à la gestion des cotisations.',
     ],
-    keyStrengths: [
-      'Pédagogie et capacité à simplifier les notions abstraites',
-      'Patience et adaptation au rythme de chaque élève',
-      'Méthode structurée pour développer l\'autonomie'
-    ]
-  }
+  },
 ];
 
-export const EDUCATION_DATA: Education[] = [
+export const PROJECTS_DATA: Project[] = [
   {
-    id: 'sid-emia',
-    degree: 'Licence 2 Statistique et Informatique Décisionnelle',
-    institution: 'EMIA — Liberté 6',
-    period: 'En cours',
-    location: 'Dakar, Sénégal',
-    status: 'en_cours',
-    statusLabel: 'En cours · 1ère année validée',
-    description: 'Cursus alliant mathématiques appliquées, statistique descriptive, informatique et aide à la décision.',
-    highlights: [
-      'Statistique descriptive et calcul des probabilités',
-      'Algorithmique, structures de données et programmation',
-      'Modélisation de bases de données relationnelles'
-    ]
+    id: 'app-gestion-apprentissages',
+    index: '01',
+    title: 'Conception d\'une application personnelle de gestion des apprentissages',
+    shortTitle: 'Application de gestion des apprentissages',
+    category: 'solutions',
+    categoryLabel: 'Application Numérique & IA',
+    status: 'Projet personnel · Firebase & Netlify',
+    summary: 'Outil numérique personnel conçu pour organiser mon apprentissage, planifier mes séances, structurer mes ressources pédagogiques et suivre mes exercices.',
+    objective: 'Centraliser le suivi des cours et personnaliser l\'organisation des révisions grâce à des fonctionnalités assistées par intelligence artificielle.',
+    technologies: ['Firebase', 'GitHub', 'Netlify', 'Intelligence Artificielle'],
+    details: [
+      'Conception d\'un outil numérique personnel pour organiser mon apprentissage et assurer le suivi de certains de mes cours.',
+      'Développement de fonctionnalités de planification des séances, de gestion des ressources pédagogiques et de suivi des exercices.',
+      'Intégration de fonctionnalités assistées par intelligence artificielle pour faciliter l\'organisation et la personnalisation de mon apprentissage.',
+      'Utilisation de Firebase pour la gestion et la synchronisation des données, ainsi que de GitHub et Netlify pour le développement et le déploiement.',
+    ],
+    tileVariant: 'wide',
   },
   {
-    id: 'l1-mpi-ucad',
-    degree: 'Licence 1 Mathématique Physique Informatique (MPI), sciences fondamentales',
-    institution: 'UCAD — Dakar',
-    period: '2024 – 2025',
-    location: 'Dakar, Sénégal',
-    status: 'en_cours',
-    statusLabel: 'Formation universitaire',
-    description: 'Bases solides en mathématiques pures et appliquées, physique fondamentale et algorithmique.',
-    highlights: [
-      'Analyse mathématique, algèbre linéaire et logique',
-      'Physique générale et méthodes numériques'
-    ]
+    id: 'portfolio-personnel',
+    index: '02',
+    title: 'Conception et développement d\'un portfolio personnel',
+    shortTitle: 'Portfolio personnel (assaneportfolio.netlify.app)',
+    category: 'web',
+    categoryLabel: 'Conception Web & Identité',
+    status: 'En ligne sur Netlify',
+    summary: 'Portfolio numérique éditorial et géométrique destiné à présenter mon double cursus, mes compétences techniques, mes expériences et mes réalisations informatiques.',
+    objective: 'Offrir une vitrine claire, aérée et fidèle à mon CV pour faciliter l\'accès à mon parcours auprès des recruteurs.',
+    technologies: ['HTML / CSS', 'TypeScript', 'Outils d\'IA', 'GitHub', 'Netlify'],
+    details: [
+      'Conception d\'un portfolio numérique destiné à présenter mon parcours académique, mes compétences et mes réalisations informatiques.',
+      'Utilisation d\'outils d\'intelligence artificielle pour accompagner la conception et le développement du site.',
+      'Gestion et synchronisation du projet avec GitHub, puis déploiement avec Netlify.',
+    ],
+    linkUrl: 'https://assaneportfolio.netlify.app',
+    linkLabel: 'assaneportfolio.netlify.app',
+    tileVariant: 'square-bordeaux',
   },
   {
-    id: 'lsimac-unchk',
-    degree: 'Licence Sciences Informatiques et Mathématiques de la Cybersécurité',
-    institution: 'UNCHK (ex UVS) — Dakar',
-    period: '2025 – En cours',
-    location: 'Dakar, Sénégal',
-    status: 'admission',
-    statusLabel: 'Formation en cours',
-    description: 'Filière spécialisée en ingénierie informatique, mathématiques appliquées et sécurité des systèmes d\'information.',
-    highlights: [
-      'Sécurité des infrastructures et des réseaux',
-      'Cryptographie et protection des flux de données'
-    ]
+    id: 'lab-statistique',
+    index: '03',
+    title: 'Laboratoire d\'Analyse Statistique & Décisionnelle',
+    shortTitle: 'Laboratoire statistique interactif',
+    category: 'data',
+    categoryLabel: 'Statistique Descriptive · Démo',
+    status: 'Outil interactif intégré',
+    summary: 'Module interactif calculant en temps réel moyenne, médiane, écart-type, quartiles et dispersion sur des échantillons modifiables.',
+    objective: 'Illustrer concrètement le passage du calcul statistique brut à une lecture décisionnelle claire et exploitable.',
+    technologies: ['Statistiques descriptives', 'TypeScript', 'Visualisation'],
+    details: [
+      'Calcul instantané des indicateurs de tendance centrale (moyenne, médiane) et de dispersion (variance, écart-type, IQR).',
+      'Ajout dynamique de nouvelles observations pour observer l\'effet immédiat sur la moyenne et la distribution.',
+      'Synthèse automatique d\'aide à la décision adaptée au jeu de données sélectionné.',
+    ],
+    interactiveDemoId: 'lab-stats',
+    tileVariant: 'square-cream',
   },
-  {
-    id: 'bac-s2',
-    degree: 'Baccalauréat série S2 (Sciences Expérimentales)',
-    institution: 'Lycée Blaise Diagne — Dakar',
-    period: '2023 – 2024',
-    location: 'Dakar, Sénégal',
-    status: 'en_cours',
-    statusLabel: 'Diplôme obtenu',
-    description: 'Baccalauréat scientifique scientifique avec spécialisation en mathématiques et sciences physiques.',
-    highlights: [
-      'Rigueur scientifique et esprit cartésien'
-    ]
-  }
 ];
 
-export const CERTIFICATION_GOALS: CertificationGoal[] = [
-  {
-    title: 'Utilisation & Ingénierie IA / Data Prompting',
-    issuer: 'Auto-formation & Pratique intensive',
-    status: 'en_cours',
-    statusLabel: 'Pratique quotidienne',
-    focusArea: 'Intégration d\'outils IA, prompting avancé et automatisation des workflows.'
+export const PERSONAL_DISTINCTIONS = {
+  sectionTitle: 'Engagements & Distinctions Personnelles',
+  intro: 'Au-delà de mon double cursus académique, mon engagement sportif de longue date et mon activité pédagogique nourrissent ma méthode de travail, ma discipline et mon sens du collectif.',
+  vovinamDistinction: {
+    title: 'Champion d\'Afrique & Vice-Champion d\'Afrique',
+    competition: '6èmes Championnats d\'Afrique de Vovinam Viet Vo Dao',
+    practiceDuration: '8 ans de pratique',
+    summary: 'Distinctions continentales obtenues en compétition internationale, illustrant constance dans la préparation, maîtrise de soi sous pression et esprit de persévérance.',
   },
-  {
-    title: 'Cisco Certified Support Technician (CCST) Networking',
-    issuer: 'Cisco Networking Academy',
-    status: 'en_cours',
-    statusLabel: 'Préparation active',
-    focusArea: 'Principes fondamentaux des réseaux, commutation et routage.'
-  },
-  {
-    title: 'Fondamentaux de la Cybersécurité',
-    issuer: 'SecNumAcadémie (ANSSI) & UNCHK',
-    status: 'en_cours',
-    statusLabel: 'En cours d\'étude',
-    focusArea: 'Hygiène informatique, sécurité des postes clients et protection des données.'
-  }
-];
+  communityItems: [
+    {
+      index: '01',
+      title: 'Encadrement sportif — Vovinam Viet Vo Dao',
+      period: 'Depuis 2024',
+      description: 'Organisation et animation d\'activités sportives pour enfants et adolescents, coordination des séances, suivi des participants et gestion des cotisations.',
+    },
+    {
+      index: '02',
+      title: 'Enseignement particulier — Mathématiques & Physique-Chimie',
+      period: '10 à 15 élèves accompagnés',
+      description: 'Soutien scientifique personnalisé pour collégiens et lycéens avec conception d\'exercices adaptés et suivi régulier de progression.',
+    },
+  ],
+};
 
 export const DEMO_DATASETS: Record<string, { title: string; description: string; unit: string; secondaryUnit: string; data: DataSample[] }> = {
   academic: {
-    title: 'Performances académiques : Heures d\'étude vs Note',
-    description: 'Jeu de démonstration : 16 étudiants en statistiques.',
-    unit: '/20 (Note)',
+    title: 'Échantillon académique : Notes sur 20',
+    description: 'Série de démonstration (16 observations) pour illustrer l\'analyse descriptive.',
+    unit: '/20',
     secondaryUnit: 'h/semaine',
     data: [
-      { id: 1, label: 'Étudiant A', value: 16.5, secondaryValue: 18, category: 'Mention Très Bien' },
-      { id: 2, label: 'Étudiant B', value: 14.0, secondaryValue: 14, category: 'Mention Bien' },
-      { id: 3, label: 'Étudiant C', value: 11.5, secondaryValue: 9, category: 'Mention Passable' },
-      { id: 4, label: 'Étudiant D', value: 18.0, secondaryValue: 22, category: 'Mention Très Bien' },
-      { id: 5, label: 'Étudiant E', value: 13.0, secondaryValue: 12, category: 'Mention Assez Bien' },
-      { id: 6, label: 'Étudiant F', value: 9.5, secondaryValue: 6, category: 'À consolider' },
-      { id: 7, label: 'Étudiant G', value: 15.0, secondaryValue: 16, category: 'Mention Bien' },
-      { id: 8, label: 'Étudiant H', value: 12.0, secondaryValue: 10, category: 'Mention Assez Bien' },
-      { id: 9, label: 'Étudiant I', value: 17.5, secondaryValue: 20, category: 'Mention Très Bien' },
-      { id: 10, label: 'Étudiant J', value: 10.0, secondaryValue: 8, category: 'Mention Passable' },
-      { id: 11, label: 'Étudiant K', value: 13.5, secondaryValue: 13, category: 'Mention Assez Bien' },
-      { id: 12, label: 'Étudiant L', value: 15.5, secondaryValue: 17, category: 'Mention Bien' },
-      { id: 13, label: 'Étudiant M', value: 8.0, secondaryValue: 5, category: 'À consolider' },
-      { id: 14, label: 'Étudiant N', value: 14.5, secondaryValue: 15, category: 'Mention Bien' },
-      { id: 15, label: 'Étudiant O', value: 16.0, secondaryValue: 19, category: 'Mention Très Bien' },
-      { id: 16, label: 'Étudiant P', value: 12.5, secondaryValue: 11, category: 'Mention Assez Bien' }
-    ]
+      { id: 1, label: 'Obs. 01', value: 16.5, secondaryValue: 18, category: 'Très Bien' },
+      { id: 2, label: 'Obs. 02', value: 14.0, secondaryValue: 14, category: 'Bien' },
+      { id: 3, label: 'Obs. 03', value: 11.5, secondaryValue: 9, category: 'Passable' },
+      { id: 4, label: 'Obs. 04', value: 18.0, secondaryValue: 22, category: 'Très Bien' },
+      { id: 5, label: 'Obs. 05', value: 13.0, secondaryValue: 12, category: 'Assez Bien' },
+      { id: 6, label: 'Obs. 06', value: 9.5, secondaryValue: 6, category: 'À consolider' },
+      { id: 7, label: 'Obs. 07', value: 15.0, secondaryValue: 16, category: 'Bien' },
+      { id: 8, label: 'Obs. 08', value: 12.0, secondaryValue: 10, category: 'Assez Bien' },
+      { id: 9, label: 'Obs. 09', value: 17.5, secondaryValue: 20, category: 'Très Bien' },
+      { id: 10, label: 'Obs. 10', value: 10.0, secondaryValue: 8, category: 'Passable' },
+      { id: 11, label: 'Obs. 11', value: 13.5, secondaryValue: 13, category: 'Assez Bien' },
+      { id: 12, label: 'Obs. 12', value: 15.5, secondaryValue: 17, category: 'Bien' },
+      { id: 13, label: 'Obs. 13', value: 8.0, secondaryValue: 5, category: 'À consolider' },
+      { id: 14, label: 'Obs. 14', value: 14.5, secondaryValue: 15, category: 'Bien' },
+      { id: 15, label: 'Obs. 15', value: 16.0, secondaryValue: 19, category: 'Très Bien' },
+      { id: 16, label: 'Obs. 16', value: 12.5, secondaryValue: 11, category: 'Assez Bien' },
+    ],
   },
   club: {
-    title: 'Assiduité Section Junior Vovinam',
-    description: 'Jeu de démonstration : présences trimestrielles sur 14 séances.',
+    title: 'Suivi trimestriel d\'assiduité',
+    description: 'Série de démonstration représentant la présence sur 14 séances.',
     unit: 'séances',
-    secondaryUnit: '% assiduité',
+    secondaryUnit: '%',
     data: [
-      { id: 1, label: 'Poussins 1', value: 13, secondaryValue: 93, category: 'Régulier' },
-      { id: 2, label: 'Poussins 2', value: 11, secondaryValue: 79, category: 'Régulier' },
-      { id: 3, label: 'Benjamins 1', value: 14, secondaryValue: 100, category: 'Parfait' },
-      { id: 4, label: 'Benjamins 2', value: 12, secondaryValue: 86, category: 'Régulier' },
-      { id: 5, label: 'Minimes 1', value: 14, secondaryValue: 100, category: 'Parfait' },
-      { id: 6, label: 'Minimes 2', value: 10, secondaryValue: 71, category: 'Moyen' },
-      { id: 7, label: 'Cadets 1', value: 13, secondaryValue: 93, category: 'Régulier' },
-      { id: 8, label: 'Cadets 2', value: 9, secondaryValue: 64, category: 'Irrégulier' },
-      { id: 9, label: 'Inscrits récents', value: 8, secondaryValue: 57, category: 'Irrégulier' },
-      { id: 10, label: 'Équipe Démo', value: 14, secondaryValue: 100, category: 'Parfait' }
-    ]
-  }
+      { id: 1, label: 'Grp. 01', value: 13, secondaryValue: 93, category: 'Régulier' },
+      { id: 2, label: 'Grp. 02', value: 11, secondaryValue: 79, category: 'Régulier' },
+      { id: 3, label: 'Grp. 03', value: 14, secondaryValue: 100, category: 'Parfait' },
+      { id: 4, label: 'Grp. 04', value: 12, secondaryValue: 86, category: 'Régulier' },
+      { id: 5, label: 'Grp. 05', value: 14, secondaryValue: 100, category: 'Parfait' },
+      { id: 6, label: 'Grp. 06', value: 10, secondaryValue: 71, category: 'Moyen' },
+      { id: 7, label: 'Grp. 07', value: 13, secondaryValue: 93, category: 'Régulier' },
+      { id: 8, label: 'Grp. 08', value: 9, secondaryValue: 64, category: 'Irrégulier' },
+      { id: 9, label: 'Grp. 09', value: 8, secondaryValue: 57, category: 'Irrégulier' },
+      { id: 10, label: 'Grp. 10', value: 14, secondaryValue: 100, category: 'Parfait' },
+    ],
+  },
 };

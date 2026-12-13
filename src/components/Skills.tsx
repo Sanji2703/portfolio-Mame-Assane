@@ -1,155 +1,179 @@
 import React, { useState } from 'react';
-import { SKILLS_DATA } from '../data/portfolioData';
-import { CheckCircle2, BookOpen, Layers, Code2, LineChart, Cpu, Wrench, Sparkles } from 'lucide-react';
+import { CV_SKILLS, PERSONAL_INFO } from '../data/portfolioData';
+import { ArrowUpRight } from 'lucide-react';
 
 export const Skills: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [levelFilter, setLevelFilter] = useState<'all' | 'pratique' | 'notion'>('all');
-
-  const categories = [
-    { id: 'all', label: 'Toutes les compétences' },
-    { id: 'tools', label: 'IA & Outils', icon: Sparkles },
-    { id: 'web', label: 'Web & Front-end', icon: Code2 },
-    { id: 'stats', label: 'Statistiques & Données', icon: LineChart },
-    { id: 'programming', label: 'Programmation', icon: Layers },
-    { id: 'systems', label: 'Systèmes & Réseaux', icon: Cpu },
-  ];
-
-  const filteredSkills = SKILLS_DATA.filter((skill) => {
-    const matchesCategory = selectedCategory === 'all' || skill.category === selectedCategory;
-    const matchesLevel = levelFilter === 'all' || skill.level === levelFilter;
-    return matchesCategory && matchesLevel;
-  });
-
-  const practicalCount = SKILLS_DATA.filter((s) => s.level === 'pratique').length;
-  const notionCount = SKILLS_DATA.filter((s) => s.level === 'notion').length;
+  const [activeSkillId, setActiveSkillId] = useState<string>(CV_SKILLS[0].id);
+  const activeSkill = CV_SKILLS.find((s) => s.id === activeSkillId) || CV_SKILLS[0];
 
   return (
-    <section id="competences" className="py-10 sm:py-14 border-b border-slate-800/60 bg-[#0b1120]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <div className="text-xs font-semibold uppercase tracking-wider text-teal-400 mb-1.5">
-              02. Compétences & Outils
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Niveau réel, pratique avérée et maîtrise de l'IA
-            </h2>
-            <p className="mt-1.5 text-xs sm:text-sm text-slate-300">
-              Distinction nette entre mes compétences déjà pratiquées en production ou projets, et les notions académiques en cours de consolidation.
-            </p>
+    <section id="competences" className="py-24 lg:py-36 border-b border-[#20201E] bg-[#EAE4D7]/55">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        {/* Spacious Header */}
+        <div className="max-w-2xl mb-14">
+          <div className="text-xs font-mono uppercase tracking-widest text-[#702D3A] font-semibold">
+            02. Compétences Techniques &amp; Langues
           </div>
-
-          {/* Level Filter Tabs */}
-          <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-lg border border-slate-800 self-start shrink-0">
-            <button
-              onClick={() => setLevelFilter('all')}
-              className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                levelFilter === 'all'
-                  ? 'bg-teal-500/20 text-teal-300 border border-teal-500/30'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              Toutes ({SKILLS_DATA.length})
-            </button>
-            <button
-              onClick={() => setLevelFilter('pratique')}
-              className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                levelFilter === 'pratique'
-                  ? 'bg-teal-500/20 text-teal-300 border border-teal-500/30'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              Pratique solide ({practicalCount})
-            </button>
-            <button
-              onClick={() => setLevelFilter('notion')}
-              className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                levelFilter === 'notion'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              Notions ({notionCount})
-            </button>
-          </div>
+          <h2 className="mt-3 font-editorial text-3xl sm:text-4xl font-bold text-[#20201E] leading-tight text-balance">
+            Savoir-faire analytiques, programmation &amp; systèmes
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-[#20201E]/75">
+            Cliquez sur un bloc géométrique pour consulter le détail exact issu de mon CV.
+          </p>
         </div>
 
-        {/* Category Segmented Filter Buttons */}
-        <div className="mt-6 flex flex-wrap items-center gap-1.5">
-          {categories.map((cat) => (
+        {/* Modular Asymmetric Grid (7 cols) + Focused Reading Stage (5 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Left 7 Columns: Asymmetric Squares & Rectangles */}
+          <div className="lg:col-span-7 grid grid-cols-6 gap-4">
+            {/* 01: Analyse & Décisionnel (3 cols) */}
             <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap flex items-center gap-1.5 ${
-                selectedCategory === cat.id
-                  ? 'bg-slate-800 text-white border border-slate-700 shadow-sm'
-                  : 'bg-slate-900/40 text-slate-400 hover:text-slate-200 border border-slate-800/80 hover:bg-slate-800/50'
+              type="button"
+              onClick={() => setActiveSkillId(CV_SKILLS[0].id)}
+              className={`col-span-6 sm:col-span-3 p-6 border border-[#20201E] text-left flex flex-col justify-between min-h-[175px] transition-colors cursor-pointer ${
+                activeSkillId === CV_SKILLS[0].id
+                  ? 'bg-[#702D3A] text-[#F3EFE5]'
+                  : 'bg-[#F3EFE5] text-[#20201E] hover:bg-[#EAE4D7]'
               }`}
             >
-              {cat.icon && <cat.icon className="w-3.5 h-3.5 text-teal-400" />}
-              <span>{cat.label}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* Skills Cards Grid - Compact */}
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredSkills.map((skill, idx) => {
-            const isAi = skill.name.toLowerCase().includes('ia') || skill.name.toLowerCase().includes('intelligence');
-
-            return (
-              <div
-                key={idx}
-                className={`p-4 rounded-xl border transition-all flex flex-col justify-between ${
-                  isAi
-                    ? 'border-emerald-500/40 bg-emerald-950/20 hover:border-emerald-400'
-                    : 'border-slate-800/80 bg-slate-900/40 hover:border-slate-700'
-                }`}
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2 mb-1">
-                    <h3 className="text-sm font-semibold text-white tracking-tight flex items-center gap-1.5">
-                      {isAi && <Sparkles className="w-3.5 h-3.5 text-emerald-400" />}
-                      <span>{skill.name}</span>
-                    </h3>
-                    <div
-                      className={`text-[10px] font-medium tracking-wide flex items-center gap-1 shrink-0 ${
-                        isAi
-                          ? 'text-emerald-400'
-                          : skill.level === 'pratique'
-                          ? 'text-teal-400'
-                          : 'text-cyan-400'
-                      }`}
-                    >
-                      {skill.level === 'pratique' ? (
-                        <CheckCircle2 className="w-3 h-3" />
-                      ) : (
-                        <BookOpen className="w-3 h-3" />
-                      )}
-                      <span>{skill.level === 'pratique' ? 'Pratique' : 'Notions'}</span>
-                    </div>
-                  </div>
-
-                  <div className="text-[11px] text-slate-400 mb-2 font-mono">
-                    {skill.levelLabel}
-                  </div>
-
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    {skill.description}
-                  </p>
-                </div>
-
-                <div className="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-500">
-                  <span>{categories.find((c) => c.id === skill.category)?.label}</span>
-                  <span className={isAi ? 'text-emerald-400 font-semibold' : ''}>
-                    {isAi ? 'Atout majeur' : skill.level === 'pratique' ? 'Opérationnel' : 'Fondamentaux'}
-                  </span>
+              <div className="flex items-center justify-between w-full text-xs font-mono">
+                <span className={activeSkillId === CV_SKILLS[0].id ? 'text-[#D66B3D]' : 'text-[#702D3A]'}>
+                  01
+                </span>
+                <ArrowUpRight className="w-4 h-4 opacity-75" />
+              </div>
+              <div>
+                <h3 className="font-editorial text-xl font-bold leading-snug">
+                  {CV_SKILLS[0].shortTitle}
+                </h3>
+                <div className="mt-1 text-xs font-mono opacity-75">
+                  Data · Statistiques · SQL · Excel
                 </div>
               </div>
-            );
-          })}
+            </button>
+
+            {/* 02: Programmation (3 cols) */}
+            <button
+              type="button"
+              onClick={() => setActiveSkillId(CV_SKILLS[1].id)}
+              className={`col-span-6 sm:col-span-3 p-6 border border-[#20201E] text-left flex flex-col justify-between min-h-[175px] transition-colors cursor-pointer ${
+                activeSkillId === CV_SKILLS[1].id
+                  ? 'bg-[#20201E] text-[#F3EFE5]'
+                  : 'bg-[#F3EFE5] text-[#20201E] hover:bg-[#EAE4D7]'
+              }`}
+            >
+              <div className="flex items-center justify-between w-full text-xs font-mono">
+                <span className={activeSkillId === CV_SKILLS[1].id ? 'text-[#D66B3D]' : 'text-[#702D3A]'}>
+                  02
+                </span>
+                <ArrowUpRight className="w-4 h-4 opacity-75" />
+              </div>
+              <div>
+                <h3 className="font-editorial text-xl font-bold leading-snug">
+                  {CV_SKILLS[1].shortTitle}
+                </h3>
+                <div className="mt-1 text-xs font-mono opacity-75">
+                  Python · C/C++ · R · SQL · HTML/CSS
+                </div>
+              </div>
+            </button>
+
+            {/* 03: Systèmes d'exploitation (Square-ish 2 cols on desktop) */}
+            <button
+              type="button"
+              onClick={() => setActiveSkillId(CV_SKILLS[2].id)}
+              className={`col-span-6 sm:col-span-2 p-6 border border-[#20201E] text-left flex flex-col justify-between min-h-[175px] transition-colors cursor-pointer ${
+                activeSkillId === CV_SKILLS[2].id
+                  ? 'bg-[#D66B3D] text-[#F3EFE5]'
+                  : 'bg-[#EAE4D7] text-[#20201E] hover:bg-[#F3EFE5]'
+              }`}
+            >
+              <div className="flex items-center justify-between w-full text-xs font-mono">
+                <span>03</span>
+                <ArrowUpRight className="w-4 h-4 opacity-75" />
+              </div>
+              <div>
+                <h3 className="font-editorial text-xl font-bold leading-snug">
+                  {CV_SKILLS[2].shortTitle}
+                </h3>
+                <div className="mt-1 text-xs font-mono opacity-80">Windows · Linux</div>
+              </div>
+            </button>
+
+            {/* 04: Outils (4 cols rectangle) */}
+            <button
+              type="button"
+              onClick={() => setActiveSkillId(CV_SKILLS[3].id)}
+              className={`col-span-6 sm:col-span-4 p-6 border border-[#20201E] text-left flex flex-col justify-between min-h-[175px] transition-colors cursor-pointer ${
+                activeSkillId === CV_SKILLS[3].id
+                  ? 'bg-[#20201E] text-[#F3EFE5]'
+                  : 'bg-[#F3EFE5] text-[#20201E] hover:bg-[#EAE4D7]'
+              }`}
+            >
+              <div className="flex items-center justify-between w-full text-xs font-mono">
+                <span className={activeSkillId === CV_SKILLS[3].id ? 'text-[#D66B3D]' : 'text-[#702D3A]'}>
+                  04
+                </span>
+                <ArrowUpRight className="w-4 h-4 opacity-75" />
+              </div>
+              <div>
+                <h3 className="font-editorial text-xl font-bold leading-snug">
+                  {CV_SKILLS[3].shortTitle}
+                </h3>
+                <div className="mt-1 text-xs font-mono opacity-75">
+                  Git · GitHub · Netlify · Microsoft Office · Google AI Studio
+                </div>
+              </div>
+            </button>
+
+            {/* Languages Clean Strip (6 cols) */}
+            <div className="col-span-6 border border-[#20201E] bg-[#F3EFE5] px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#702D3A] font-semibold">
+                Langues
+              </span>
+              <div className="flex flex-wrap items-center gap-6 text-sm">
+                {PERSONAL_INFO.languages.map((lang) => (
+                  <div key={lang.name} className="flex items-baseline gap-2">
+                    <span className="font-bold text-[#20201E]">{lang.name}</span>
+                    <span className="font-mono text-xs text-[#702D3A]">{lang.level}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right 5 Columns: Single Uncrowded Detail Panel */}
+          <div className="lg:col-span-5 border border-[#20201E] bg-[#F3EFE5] p-8 lg:p-10 flex flex-col justify-between">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between border-b border-[#B8B1A5] pb-4">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#702D3A] font-semibold">
+                  Rubrique {activeSkill.index} / 04
+                </span>
+                <span className="text-xs font-mono text-[#20201E]/60">CV Technique</span>
+              </div>
+
+              <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-[#20201E] leading-snug">
+                {activeSkill.title}
+              </h3>
+
+              <p className="text-sm sm:text-base text-[#20201E]/85 leading-relaxed">
+                {activeSkill.summaryText}
+              </p>
+
+              <ul className="pt-4 border-t border-[#B8B1A5] space-y-3 text-sm text-[#20201E]/85">
+                {activeSkill.items.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <span className="font-mono font-bold text-[#D66B3D] shrink-0">→</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-8 pt-4 border-t border-[#B8B1A5]/60 text-[11px] font-mono text-[#20201E]/60">
+              Intitulé et contenu conformes au Curriculum Vitae actualisé
+            </div>
+          </div>
         </div>
       </div>
     </section>

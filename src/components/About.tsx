@@ -1,89 +1,177 @@
-import React from 'react';
-import { Target, ShieldCheck, Compass, Check, Sparkles } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import React, { useState } from 'react';
+import { PERSONAL_INFO, EDUCATION_DATA } from '../data/portfolioData';
+import { ArrowUpRight } from 'lucide-react';
 
 export const About: React.FC = () => {
+  const [activeAxisIndex, setActiveAxisIndex] = useState<string>('01');
+  const activeAxis =
+    PERSONAL_INFO.focusAxes.find((a) => a.index === activeAxisIndex) || PERSONAL_INFO.focusAxes[0];
+
+  const simac = EDUCATION_DATA[0];
+  const sid = EDUCATION_DATA[1];
+
   return (
-    <section id="a-propos" className="py-10 sm:py-14 border-b border-slate-800/60 bg-[#0a0f1d]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl">
-          <div className="text-xs font-semibold uppercase tracking-wider text-teal-400 mb-1.5">
-            01. À propos de moi
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            Une approche méthodique combinant statistique, informatique et IA
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
-            Basé à Dakar, j'articule mon parcours autour d'un objectif clair : comprendre et faire parler les données, concevoir des interfaces web utiles et exploiter l'intelligence artificielle pour démultiplier l'efficacité opérationnelle.
-          </p>
-        </div>
-
-        {/* Narrative & Trajectory Grid */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Main Story Narrative */}
-          <div className="lg:col-span-7 space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
-            <div className="p-5 rounded-xl border border-slate-800/80 bg-slate-900/30">
-              <h3 className="text-base font-semibold text-white mb-1.5 flex items-center gap-2">
-                <Target className="w-4 h-4 text-teal-400" />
-                Statistique et Informatique Décisionnelle à l'EMIA
-              </h3>
-              <p>
-                En licence SID à l'<strong>EMIA (Dakar)</strong>, j'ai validé ma 1ère année en consolidant mes bases mathématiques et quantitatives : statistique descriptive, probabilités, échantillonnage et modélisation de bases de données. Je conçois les données comme des outils concrets d'aide à la décision.
-              </p>
+    <section id="profil" className="py-24 lg:py-36 border-b border-[#20201E] bg-[#F3EFE5]">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        {/* Top Row: Section Title + Profile Prose + Double Degree Modular Composition */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left 5 Columns: Profile Note */}
+          <div className="lg:col-span-5 space-y-8">
+            <div>
+              <div className="text-xs font-mono uppercase tracking-widest text-[#702D3A] font-semibold">
+                01. Profil &amp; Double Cursus
+              </div>
+              <h2 className="mt-3 font-editorial text-3xl sm:text-4xl font-bold text-[#20201E] leading-tight text-balance">
+                À la croisée des données et de la cybersécurité
+              </h2>
             </div>
 
-            <div className="p-5 rounded-xl border border-slate-800/80 bg-slate-900/30">
-              <h3 className="text-base font-semibold text-white mb-1.5 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-emerald-400" />
-                Maîtrise approfondie des outils d'Intelligence Artificielle
-              </h3>
-              <p>
-                L'IA n'est pas un gadget pour moi, mais un outil central de productivité et de recherche. J'ai développé une <strong>capacité très poussée à utiliser les modèles d'IA</strong> pour prototyper du code, déboguer, synthétiser des corpus de données volumineux et structurer des flux de travail optimisés.
-              </p>
-            </div>
+            <p className="text-base sm:text-lg text-[#20201E]/85 leading-relaxed first-letter:font-editorial first-letter:text-5xl first-letter:font-bold first-letter:text-[#702D3A] first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
+              {PERSONAL_INFO.profileParagraph}
+            </p>
 
-            <div className="p-5 rounded-xl border border-slate-800/80 bg-slate-900/30">
-              <h3 className="text-base font-semibold text-white mb-1.5 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-cyan-400" />
-                Sécurité et systèmes (Admission UN-CHK)
-              </h3>
-              <p>
-                Mon admission en cybersécurité (LSIMAC / SIMAC) à l'Université numérique Cheikh Hamidou Kane complète ma vision en posant les bases de la protection des données et de l'intégrité des architectures numériques.
-              </p>
+            {/* Minimal Coordinates Line */}
+            <div className="pt-4 border-t border-[#B8B1A5] flex flex-wrap gap-x-8 gap-y-2 text-xs font-mono text-[#20201E]/75">
+              <span>{PERSONAL_INFO.location}</span>
+              <span>Français (Bilingue) · Anglais (B2)</span>
             </div>
           </div>
 
-          {/* Right Highlights: Transversal Qualities */}
-          <div className="lg:col-span-5 space-y-3">
-            <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
-              Atouts & Compétences transversales
-            </div>
+          {/* Right 7 Columns: Asymmetric Square & Rectangle Double-Degree Architecture */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-6 gap-4">
+            {/* Block 1 (3 cols, tall square-ish): UN-CHK SIMAC */}
+            <div className="sm:col-span-3 border border-[#20201E] bg-[#702D3A] text-[#F3EFE5] p-7 sm:p-8 flex flex-col justify-between min-h-[260px]">
+              <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#F3EFE5]/80">
+                <span>Cursus 01</span>
+                <span>{simac.period}</span>
+              </div>
 
-            {PERSONAL_INFO.strengths.map((strength, idx) => (
-              <div
-                key={idx}
-                className="p-4 rounded-xl border border-slate-800/80 bg-[#0f172a]/60 hover:border-slate-700 transition-colors"
-              >
-                <div className="flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-3 h-3 text-teal-400" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-semibold text-white">{strength.label}</h4>
-                    <p className="mt-0.5 text-xs text-slate-400 leading-relaxed">
-                      {strength.desc}
-                    </p>
-                  </div>
+              <div className="my-6">
+                <div className="font-editorial text-2xl sm:text-3xl font-bold leading-snug">
+                  {simac.shortDegree}
+                </div>
+                <div className="mt-2 text-xs font-mono uppercase tracking-wider text-[#D66B3D]">
+                  {simac.shortInstitution} · {simac.location}
                 </div>
               </div>
-            ))}
 
-            <div className="p-4 rounded-xl border border-teal-500/30 bg-teal-950/20 text-xs text-slate-300">
-              <span className="font-semibold text-teal-300 block mb-0.5">
-                Objectif de mon stage :
-              </span>
-              Intégrer une équipe technique ou data à Dakar (ou à distance) pour mettre en pratique mes compétences et progresser activement.
+              <p className="text-xs sm:text-sm text-[#F3EFE5]/85 leading-relaxed">
+                Sciences Informatiques et Mathématiques de la Cybersécurité.
+              </p>
+            </div>
+
+            {/* Block 2 (3 cols, tall square-ish): EMIA SID */}
+            <div className="sm:col-span-3 border border-[#20201E] bg-[#EAE4D7] text-[#20201E] p-7 sm:p-8 flex flex-col justify-between min-h-[260px]">
+              <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#702D3A]">
+                <span>Cursus 02</span>
+                <span>{sid.period}</span>
+              </div>
+
+              <div className="my-6">
+                <div className="font-editorial text-2xl sm:text-3xl font-bold leading-snug">
+                  {sid.shortDegree}
+                </div>
+                <div className="mt-2 text-xs font-mono uppercase tracking-wider text-[#702D3A]">
+                  {sid.shortInstitution} · {sid.location}
+                </div>
+              </div>
+
+              <p className="text-xs sm:text-sm text-[#20201E]/85 leading-relaxed">
+                Statistique et Informatique Décisionnelle.
+              </p>
+            </div>
+
+            {/* Block 3 (4 cols, horizontal rectangle): Double Cursus Bridge */}
+            <div className="sm:col-span-4 border border-[#20201E] bg-[#F3EFE5] p-6 flex flex-col justify-between">
+              <div className="text-[11px] font-mono uppercase tracking-widest text-[#702D3A]">
+                Complémentarité académique
+              </div>
+              <p className="mt-2 text-sm text-[#20201E]/85 leading-relaxed">
+                Une approche quantitative (statistiques, bases de données, Python, R) renforcée par la rigueur mathématique et la maîtrise des systèmes informatiques.
+              </p>
+            </div>
+
+            {/* Block 4 (2 cols, orange accent square): Stage CTA */}
+            <a
+              href="#contact"
+              className="sm:col-span-2 border border-[#20201E] bg-[#D66B3D] text-[#F3EFE5] p-6 flex flex-col justify-between hover:bg-[#20201E] transition-colors"
+            >
+              <ArrowUpRight className="w-5 h-5 self-end" />
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[#F3EFE5]/85">
+                  Candidature
+                </div>
+                <div className="mt-1 font-editorial text-xl font-bold leading-tight">
+                  Stage Data Analyst
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        {/* Bottom Tier: Interactive 4-Square Focus Selector (Progressive Disclosure) */}
+        <div className="mt-20 lg:mt-24 pt-12 border-t border-[#20201E]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <div className="text-xs font-mono uppercase tracking-widest text-[#702D3A]">
+                Domaines d'intérêt
+              </div>
+              <h3 className="mt-1 font-editorial text-2xl font-bold text-[#20201E]">
+                Explorer les quatre axes du profil
+              </h3>
+            </div>
+            <span className="text-xs font-mono text-[#20201E]/60">
+              Sélectionnez un carré pour afficher le détail
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* 4 Interactive Modular Squares */}
+            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+              {PERSONAL_INFO.focusAxes.map((axis) => {
+                const isActive = axis.index === activeAxisIndex;
+                return (
+                  <button
+                    key={axis.index}
+                    type="button"
+                    onClick={() => setActiveAxisIndex(axis.index)}
+                    className={`aspect-square p-4 sm:p-5 border border-[#20201E] text-left flex flex-col justify-between transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-[#20201E] text-[#F3EFE5]'
+                        : 'bg-[#F3EFE5] text-[#20201E] hover:bg-[#EAE4D7]'
+                    }`}
+                  >
+                    <span
+                      className={`font-mono text-xs font-semibold ${
+                        isActive ? 'text-[#D66B3D]' : 'text-[#702D3A]'
+                      }`}
+                    >
+                      {axis.index}
+                    </span>
+                    <span className="font-editorial text-sm sm:text-base font-bold leading-snug">
+                      {axis.title}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Single Focused Reading Rectangle */}
+            <div className="lg:col-span-5 border border-[#20201E] bg-[#EAE4D7] p-7 sm:p-8 flex flex-col justify-between">
+              <div className="text-xs font-mono uppercase tracking-widest text-[#702D3A]">
+                Axe {activeAxis.index} — Détail
+              </div>
+              <div className="my-4">
+                <h4 className="font-editorial text-2xl font-bold text-[#20201E]">
+                  {activeAxis.title}
+                </h4>
+                <p className="mt-3 text-sm sm:text-base text-[#20201E]/85 leading-relaxed">
+                  {activeAxis.detail}
+                </p>
+              </div>
+              <div className="text-[11px] font-mono text-[#20201E]/60">
+                Positionnement issu du double cursus SIMAC &amp; SID
+              </div>
             </div>
           </div>
         </div>

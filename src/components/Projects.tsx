@@ -1,293 +1,239 @@
 import React, { useState } from 'react';
 import { PROJECTS_DATA } from '../data/portfolioData';
 import { Project } from '../types';
-import { CheckCircle2, Clock, X, ArrowUpRight, HelpCircle, Target, Wrench, Lightbulb } from 'lucide-react';
+import { ArrowUpRight, X, ExternalLink } from 'lucide-react';
 
 export const Projects: React.FC = () => {
-  const [filter, setFilter] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const categories = [
-    { id: 'all', label: 'Tous les projets' },
-    { id: 'web', label: 'Web & Solutions' },
-    { id: 'stats', label: 'Statistiques & Données' },
-  ];
-
-  const filteredProjects = PROJECTS_DATA.filter((project) => {
-    if (filter === 'all') return true;
-    if (filter === 'web') return project.category === 'web' || project.category === 'app';
-    if (filter === 'stats') return project.category === 'stats';
-    return true;
-  });
+  const projectApp = PROJECTS_DATA[0];
+  const projectPortfolio = PROJECTS_DATA[1];
+  const projectLab = PROJECTS_DATA[2];
 
   return (
-    <section id="projets" className="py-10 sm:py-14 border-b border-slate-800/60 bg-[#0b1120]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <div className="text-xs font-semibold uppercase tracking-wider text-teal-400 mb-1.5">
-              03. Réalisations & Projets
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Projets réalisés et en cours
-            </h2>
-            <p className="mt-1 text-xs sm:text-sm text-slate-300">
-              Des réalisations concrètes : intégration web réactive, analyse statistique interactive et solutions logiques de terrain.
-            </p>
+    <section id="projets" className="py-24 lg:py-36 border-b border-[#20201E] bg-[#F3EFE5]">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        {/* Header */}
+        <div className="max-w-2xl mb-14">
+          <div className="text-xs font-mono uppercase tracking-widest text-[#702D3A] font-semibold">
+            03. Projets &amp; Réalisations
           </div>
-
-          {/* Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-900 rounded-lg border border-slate-800 self-start shrink-0">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setFilter(cat.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                  filter === cat.id
-                    ? 'bg-teal-500/20 text-teal-300 border border-teal-500/30'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
+          <h2 className="mt-3 font-editorial text-3xl sm:text-4xl font-bold text-[#20201E] leading-tight text-balance">
+            Outils conçus et démonstrations numériques
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-[#20201E]/75">
+            Ouvrez une fiche pour consulter le détail complet des fonctionnalités et des technologies utilisées.
+          </p>
         </div>
 
-        {/* Projects Cards 2-Column Balanced Grid */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
-          {filteredProjects.map((project) => {
-            const isCompleted = project.status === 'functional';
-            const isInProgress = project.status === 'in_progress';
-
-            return (
-              <div
-                key={project.id}
-                className="rounded-xl border border-slate-800/80 bg-slate-900/40 hover:border-slate-700/80 hover:bg-slate-900/60 transition-all flex flex-col justify-between overflow-hidden group shadow-md"
-              >
-                {/* Visual Thumbnail (if available) */}
-                {project.image ? (
-                  <div className="relative aspect-[21/9] w-full overflow-hidden bg-slate-950 border-b border-slate-800/60">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120] via-transparent to-transparent opacity-75" />
-                    <div className="absolute top-2.5 right-2.5 text-[11px] bg-black/70 backdrop-blur-md px-2 py-0.5 rounded border border-white/10 text-teal-300 font-mono">
-                      {project.categoryLabel}
-                    </div>
-                  </div>
-                ) : (
-                  <div className="p-4 pb-0 flex items-center justify-between text-xs text-slate-500 font-mono">
-                    <span>{project.categoryLabel}</span>
-                    <span
-                      className={`flex items-center gap-1 ${
-                        isCompleted
-                          ? 'text-teal-400'
-                          : isInProgress
-                          ? 'text-cyan-400'
-                          : 'text-amber-400'
-                      }`}
-                    >
-                      {isCompleted ? (
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                      ) : (
-                        <Clock className="w-3.5 h-3.5" />
-                      )}
-                      <span>{project.statusLabel}</span>
-                    </span>
-                  </div>
-                )}
-
-                {/* Card Content */}
-                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    {project.image && (
-                      <div className="flex items-center justify-between text-xs text-slate-400 mb-1.5 font-mono">
-                        <span
-                          className={`flex items-center gap-1 ${
-                            isCompleted
-                              ? 'text-teal-400'
-                              : isInProgress
-                              ? 'text-cyan-400'
-                              : 'text-amber-400'
-                          }`}
-                        >
-                          {isCompleted ? (
-                            <CheckCircle2 className="w-3.5 h-3.5" />
-                          ) : (
-                            <Clock className="w-3.5 h-3.5" />
-                          )}
-                          <span>{project.statusLabel}</span>
-                        </span>
-                      </div>
-                    )}
-
-                    <h3 className="text-base sm:text-lg font-bold text-white tracking-tight group-hover:text-teal-300 transition-colors">
-                      {project.title}
-                    </h3>
-
-                    <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      {project.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-slate-800/80">
-                    {/* Technologies */}
-                    <div className="text-[11px] text-slate-400 mb-2.5 font-mono flex flex-wrap gap-x-2 gap-y-1">
-                      {project.technologies.map((tech, tIdx) => (
-                        <span key={tIdx} className="text-slate-300">
-                          {tech}
-                          {tIdx < project.technologies.length - 1 ? ' ·' : ''}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Actions */}
-                    <div className="flex items-center justify-between gap-3">
-                      <button
-                        onClick={() => setSelectedProject(project)}
-                        className="text-xs font-semibold text-teal-300 hover:text-teal-200 flex items-center gap-1 py-1"
-                      >
-                        <span>Examiner la fiche complète</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </button>
-
-                      {project.interactiveDemoId && (
-                        <a
-                          href="#lab-stats"
-                          className="px-2.5 py-1 text-xs font-medium rounded-md bg-teal-500/20 text-teal-300 border border-teal-500/30 hover:bg-teal-500/30 transition-colors"
-                        >
-                          Tester la démo
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
+        {/* Modular Asymmetric Square & Rectangle Exhibition Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Tile 01: Wide Rectangle (7 cols) */}
+          <article className="lg:col-span-7 border border-[#20201E] bg-[#EAE4D7] p-8 sm:p-10 flex flex-col justify-between min-h-[340px]">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between text-xs font-mono">
+                <span className="text-[#702D3A] font-semibold uppercase tracking-wider">
+                  {projectApp.index} · {projectApp.categoryLabel}
+                </span>
+                <span className="text-[#20201E]/65">{projectApp.status}</span>
               </div>
-            );
-          })}
+
+              <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-[#20201E] leading-snug">
+                {projectApp.title}
+              </h3>
+
+              <p className="text-sm sm:text-base text-[#20201E]/85 leading-relaxed max-w-xl">
+                {projectApp.summary}
+              </p>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-[#20201E]/25 flex flex-wrap items-center justify-between gap-4">
+              <div className="text-xs font-mono text-[#20201E]/75">
+                {projectApp.technologies.join(' · ')}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedProject(projectApp)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-mono uppercase tracking-wider font-semibold text-[#F3EFE5] bg-[#20201E] hover:bg-[#702D3A] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>Consulter le dossier</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </div>
+          </article>
+
+          {/* Tile 02: Square Bordeaux Accent Block (5 cols) */}
+          <article className="lg:col-span-5 border border-[#20201E] bg-[#702D3A] text-[#F3EFE5] p-8 sm:p-10 flex flex-col justify-between min-h-[340px]">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between text-xs font-mono">
+                <span className="text-[#D66B3D] font-semibold uppercase tracking-wider">
+                  {projectPortfolio.index} · {projectPortfolio.categoryLabel}
+                </span>
+                <span className="text-[#F3EFE5]/70">{projectPortfolio.status}</span>
+              </div>
+
+              <h3 className="font-editorial text-2xl sm:text-3xl font-bold leading-snug">
+                {projectPortfolio.title}
+              </h3>
+
+              <p className="text-sm text-[#F3EFE5]/85 leading-relaxed">
+                {projectPortfolio.summary}
+              </p>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-[#F3EFE5]/20 flex flex-wrap items-center justify-between gap-4">
+              <button
+                type="button"
+                onClick={() => setSelectedProject(projectPortfolio)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-mono uppercase tracking-wider font-semibold text-[#20201E] bg-[#F3EFE5] hover:bg-[#D66B3D] hover:text-[#F3EFE5] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>Consulter le dossier</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+
+              {projectPortfolio.linkUrl && (
+                <a
+                  href={projectPortfolio.linkUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-[#F3EFE5] hover:text-[#D66B3D] underline underline-offset-4"
+                >
+                  <span>{projectPortfolio.linkLabel}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+            </div>
+          </article>
+
+          {/* Tile 03: Full-Width Analytical Exhibit Strip (12 cols) */}
+          <article className="lg:col-span-12 border border-[#20201E] bg-[#F3EFE5] p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-3">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#D66B3D] font-semibold">
+                {projectLab.index} · {projectLab.categoryLabel} · {projectLab.status}
+              </div>
+              <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-[#20201E]">
+                {projectLab.title}
+              </h3>
+              <p className="text-sm sm:text-base text-[#20201E]/80 leading-relaxed max-w-2xl">
+                {projectLab.summary}
+              </p>
+            </div>
+
+            <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+              <a
+                href={`#${projectLab.interactiveDemoId}`}
+                className="inline-flex items-center gap-2 px-5 py-3 text-xs font-mono uppercase tracking-wider font-semibold text-[#F3EFE5] bg-[#D66B3D] hover:bg-[#702D3A] transition-colors whitespace-nowrap"
+              >
+                <span>Accéder au laboratoire</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setSelectedProject(projectLab)}
+                className="inline-flex items-center gap-2 px-5 py-3 text-xs font-mono uppercase tracking-wider font-semibold text-[#20201E] border border-[#20201E] hover:bg-[#20201E] hover:text-[#F3EFE5] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>Détails</span>
+              </button>
+            </div>
+          </article>
         </div>
       </div>
 
-      {/* Project Detail Modal */}
+      {/* Modal Dossier (Progressive Reveal) */}
       {selectedProject && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto"
+          aria-labelledby="project-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#20201E]/80 overflow-y-auto"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="relative w-full max-w-2xl rounded-2xl border border-slate-700 bg-[#0d1629] p-5 sm:p-7 shadow-2xl text-left my-6"
+            className="relative w-full max-w-2xl border-2 border-[#20201E] bg-[#F3EFE5] text-[#20201E] p-7 sm:p-10 my-8 shadow-[8px_8px_0px_#702D3A]"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Close Button */}
             <button
               onClick={() => setSelectedProject(null)}
-              aria-label="Fermer la fiche projet"
-              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+              aria-label="Fermer le dossier"
+              className="absolute top-5 right-5 p-2 text-[#20201E] border border-[#20201E] hover:bg-[#20201E] hover:text-[#F3EFE5] transition-colors cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
 
-            {/* Modal Header */}
-            <div className="pr-8">
-              <div className="flex items-center gap-2 text-xs font-mono text-teal-400 uppercase">
-                <span>{selectedProject.categoryLabel}</span>
-                <span aria-hidden="true">·</span>
-                <span className="text-slate-400">{selectedProject.statusLabel}</span>
+            <div className="pr-10 pb-5 border-b border-[#20201E]">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#702D3A] font-semibold">
+                Dossier {selectedProject.index} · {selectedProject.categoryLabel}
               </div>
-              <h3 className="mt-1.5 text-xl font-bold text-white tracking-tight">
+              <h3
+                id="project-modal-title"
+                className="mt-2 font-editorial text-2xl sm:text-3xl font-bold text-[#20201E] leading-tight"
+              >
                 {selectedProject.title}
               </h3>
             </div>
 
-            {/* Modal Body Content */}
-            <div className="mt-5 space-y-4 text-xs sm:text-sm text-slate-300">
-              {/* Problem */}
-              <div className="p-3.5 rounded-xl border border-slate-800 bg-slate-900/50">
-                <div className="text-xs font-semibold text-white uppercase flex items-center gap-1.5 mb-1">
-                  <HelpCircle className="w-3.5 h-3.5 text-cyan-400" />
-                  Problème & Contexte
-                </div>
-                <p className="leading-relaxed">{selectedProject.problem}</p>
-              </div>
-
-              {/* Objective */}
-              <div className="p-3.5 rounded-xl border border-slate-800 bg-slate-900/50">
-                <div className="text-xs font-semibold text-white uppercase flex items-center gap-1.5 mb-1">
-                  <Target className="w-3.5 h-3.5 text-teal-400" />
-                  Objectif du projet
-                </div>
-                <p className="leading-relaxed">{selectedProject.objective}</p>
-              </div>
-
-              {/* Technologies */}
+            <div className="mt-6 space-y-6 text-sm">
               <div>
-                <div className="text-xs font-semibold text-white uppercase flex items-center gap-1.5 mb-1.5">
-                  <Wrench className="w-3.5 h-3.5 text-amber-400" />
-                  Technologies & Outils
+                <div className="text-xs font-mono uppercase tracking-wider text-[#702D3A] mb-1.5">
+                  Objectif
                 </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {selectedProject.technologies.map((t, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2 py-0.5 text-xs rounded-md bg-slate-800 text-slate-200 border border-slate-700 font-mono"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-[#20201E]/85 leading-relaxed">{selectedProject.objective}</p>
               </div>
 
-              {/* Key Features */}
               <div>
-                <div className="text-xs font-semibold text-white uppercase mb-1.5">
-                  Fonctionnalités principales
+                <div className="text-xs font-mono uppercase tracking-wider text-[#702D3A] mb-2">
+                  Réalisations détaillées
                 </div>
-                <ul className="space-y-1 list-disc list-inside text-slate-300 text-xs">
-                  {selectedProject.features.map((feat, fIdx) => (
-                    <li key={fIdx} className="leading-relaxed">
-                      {feat}
+                <ul className="space-y-2.5 text-[#20201E]/85">
+                  {selectedProject.details.map((detail, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <span className="font-mono font-bold text-[#D66B3D] shrink-0">→</span>
+                      <span className="leading-relaxed">{detail}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Learnings */}
-              <div className="p-3.5 rounded-xl border border-teal-500/30 bg-teal-950/20">
-                <div className="text-xs font-semibold text-teal-300 uppercase flex items-center gap-1.5 mb-1">
-                  <Lightbulb className="w-3.5 h-3.5 text-teal-400" />
-                  Apprentissages acquis
+              <div className="pt-4 border-t border-[#B8B1A5]">
+                <div className="text-xs font-mono uppercase tracking-wider text-[#20201E]/65 mb-2">
+                  Environnement &amp; Outils
                 </div>
-                <p className="text-xs text-slate-200 leading-relaxed">
-                  {selectedProject.learnings}
-                </p>
+                <div className="text-xs font-mono font-semibold text-[#20201E]">
+                  {selectedProject.technologies.join(' · ')}
+                </div>
               </div>
             </div>
 
-            {/* Modal Footer */}
-            <div className="mt-5 pt-3 border-t border-slate-800 flex items-center justify-between">
+            <div className="mt-8 pt-5 border-t border-[#20201E] flex flex-wrap items-center justify-between gap-3">
               <button
                 onClick={() => setSelectedProject(null)}
-                className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 transition-colors"
+                className="px-5 py-2.5 text-xs font-mono uppercase tracking-wider font-semibold text-[#20201E] border border-[#20201E] hover:bg-[#20201E] hover:text-[#F3EFE5] transition-colors cursor-pointer"
               >
                 Fermer
               </button>
 
               {selectedProject.interactiveDemoId && (
                 <a
-                  href="#lab-stats"
+                  href={`#${selectedProject.interactiveDemoId}`}
                   onClick={() => setSelectedProject(null)}
-                  className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-950 bg-teal-400 hover:bg-teal-300 transition-colors flex items-center gap-1.5"
+                  className="px-5 py-2.5 text-xs font-mono uppercase tracking-wider font-semibold text-[#F3EFE5] bg-[#D66B3D] hover:bg-[#702D3A] transition-colors inline-flex items-center gap-2"
                 >
-                  <span>Accéder au laboratoire</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <span>Ouvrir le laboratoire</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
+
+              {selectedProject.linkUrl && (
+                <a
+                  href={selectedProject.linkUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-5 py-2.5 text-xs font-mono uppercase tracking-wider font-semibold text-[#F3EFE5] bg-[#702D3A] hover:bg-[#D66B3D] transition-colors inline-flex items-center gap-2"
+                >
+                  <span>{selectedProject.linkLabel}</span>
+                  <ExternalLink className="w-4 h-4" />
                 </a>
               )}
             </div>

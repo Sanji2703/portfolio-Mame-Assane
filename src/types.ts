@@ -1,60 +1,52 @@
-export type SkillLevel = 'pratique' | 'notion';
-
-export interface SkillItem {
-  name: string;
-  level: SkillLevel;
-  levelLabel: string;
-  description: string;
-  category: 'web' | 'programming' | 'stats' | 'systems' | 'tools';
+export interface CvSkillGroup {
+  id: 'analytics' | 'programming' | 'os' | 'tools';
+  index: string;
+  title: string;
+  shortTitle: string;
+  summaryText: string;
+  items: string[];
+  accentVariant: 'cream' | 'bordeaux' | 'sand' | 'ink';
 }
 
 export interface Project {
   id: string;
+  index: string;
   title: string;
-  category: 'web' | 'stats' | 'security' | 'app';
+  shortTitle: string;
+  category: 'solutions' | 'web' | 'data';
   categoryLabel: string;
-  status: 'functional' | 'in_progress' | 'concept';
-  statusLabel: string;
+  status: string;
   summary: string;
-  problem: string;
   objective: string;
   technologies: string[];
-  features: string[];
-  learnings: string;
-  image?: string;
+  details: string[];
+  linkUrl?: string;
+  linkLabel?: string;
   interactiveDemoId?: string;
-  githubNote?: string;
+  tileVariant: 'wide' | 'square-bordeaux' | 'square-cream';
 }
 
 export interface Experience {
   id: string;
+  index: string;
   role: string;
-  organization: string;
   period: string;
-  location: string;
+  organization: string;
   summary: string;
   missions: string[];
-  keyStrengths: string[];
 }
 
 export interface Education {
   id: string;
+  index: string;
   degree: string;
+  shortDegree: string;
   institution: string;
-  period: string;
+  shortInstitution: string;
   location: string;
-  status: 'en_cours' | 'admission';
-  statusLabel: string;
+  period: string;
+  keyCourses?: string;
   description: string;
-  highlights: string[];
-}
-
-export interface CertificationGoal {
-  title: string;
-  issuer: string;
-  status: 'en_cours' | 'objectif';
-  statusLabel: string;
-  focusArea: string;
 }
 
 export interface DataSample {

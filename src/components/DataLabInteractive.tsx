@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { DEMO_DATASETS } from '../data/portfolioData';
 import { DataSample } from '../types';
-import { BarChart3, Calculator, TrendingUp, AlertCircle, RefreshCw, Plus } from 'lucide-react';
+import { RefreshCw, Plus } from 'lucide-react';
 
 export const DataLabInteractive: React.FC = () => {
   const [currentDatasetKey, setCurrentDatasetKey] = useState<string>('academic');
@@ -18,7 +18,6 @@ export const DataLabInteractive: React.FC = () => {
   const datasetConfig = DEMO_DATASETS[currentDatasetKey] || DEMO_DATASETS.academic;
   const data = customDataList[currentDatasetKey] || [];
 
-  // Statistical calculations in real-time
   const stats = useMemo(() => {
     if (!data.length) {
       return { mean: 0, median: 0, stdDev: 0, variance: 0, min: 0, max: 0, q1: 0, q3: 0, cv: 0, count: 0 };
@@ -28,20 +27,15 @@ export const DataLabInteractive: React.FC = () => {
     const sum = values.reduce((acc, v) => acc + v, 0);
     const mean = sum / n;
 
-    // Median
     const median = n % 2 === 0
       ? (values[n / 2 - 1] + values[n / 2]) / 2
       : values[Math.floor(n / 2)];
 
-    // Variance & Standard Deviation
     const variance = values.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / n;
     const stdDev = Math.sqrt(variance);
 
-    // Quartiles
     const q1 = values[Math.floor(n * 0.25)];
     const q3 = values[Math.floor(n * 0.75)];
-
-    // Coefficient of variation
     const cv = mean > 0 ? (stdDev / mean) * 100 : 0;
 
     return {
@@ -63,6 +57,7 @@ export const DataLabInteractive: React.FC = () => {
       ...prev,
       [currentDatasetKey]: DEMO_DATASETS[currentDatasetKey].data,
     }));
+    setActiveItem(null);
     setShowAddForm(false);
   };
 
@@ -76,7 +71,7 @@ export const DataLabInteractive: React.FC = () => {
       label: newItemLabel.trim(),
       value: val,
       secondaryValue: Math.round(val * 1.1),
-      category: 'Saisie utilisateur',
+      category: 'Observation ajoutée',
     };
 
     setCustomDataList((prev) => ({
@@ -92,266 +87,239 @@ export const DataLabInteractive: React.FC = () => {
   const chartMax = Math.max(...data.map((d) => d.value), stats.mean * 1.25) || 1;
 
   return (
-    <section id="lab-stats" className="py-10 sm:py-14 border-b border-slate-800/60 bg-[#0a0f1d]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="lab-stats" className="py-24 lg:py-36 border-b border-[#20201E] bg-[#EAE4D7]/60">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <div className="text-xs font-semibold uppercase tracking-wider text-teal-400 mb-1.5">
-              Démo Interactive
+            <div className="text-xs font-mono uppercase tracking-widest text-[#702D3A] font-semibold">
+              Démonstration Interactive · Statistique Descriptive
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Laboratoire d'Analyse Statistique & Décisionnelle
+            <h2 className="mt-3 font-editorial text-3xl sm:text-4xl font-bold text-[#20201E] leading-tight">
+              Laboratoire d'Analyse Statistique
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-slate-300">
-              Calcul instantané des paramètres de dispersion et synthèse décisionnelle sur données d'échantillon.
+            <p className="mt-3 text-sm sm:text-base text-[#20201E]/75">
+              Sélectionnez un échantillon ou ajoutez une observation pour observer en direct le comportement de la moyenne, de la médiane et de la dispersion.
             </p>
           </div>
 
-          {/* Dataset Switcher Tabs */}
-          <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-lg border border-slate-800 self-start shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
+              type="button"
               onClick={() => {
                 setCurrentDatasetKey('academic');
                 setActiveItem(null);
               }}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+              className={`px-4 py-2 text-xs font-mono uppercase tracking-wider border border-[#20201E] transition-colors cursor-pointer whitespace-nowrap ${
                 currentDatasetKey === 'academic'
-                  ? 'bg-teal-500/20 text-teal-300 border border-teal-500/30'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#20201E] text-[#F3EFE5]'
+                  : 'bg-[#F3EFE5] text-[#20201E] hover:bg-[#EAE4D7]'
               }`}
             >
-              Académique (Notes)
+              Notes académiques
             </button>
             <button
+              type="button"
               onClick={() => {
                 setCurrentDatasetKey('club');
                 setActiveItem(null);
               }}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+              className={`px-4 py-2 text-xs font-mono uppercase tracking-wider border border-[#20201E] transition-colors cursor-pointer whitespace-nowrap ${
                 currentDatasetKey === 'club'
-                  ? 'bg-teal-500/20 text-teal-300 border border-teal-500/30'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#702D3A] text-[#F3EFE5] border-[#702D3A]'
+                  : 'bg-[#F3EFE5] text-[#20201E] hover:bg-[#EAE4D7]'
               }`}
             >
-              Assiduité (Vovinam)
+              Assiduité
             </button>
           </div>
         </div>
 
-        {/* Demo Notice Banner - Compact */}
-        <div className="mt-4 p-3 rounded-lg border border-teal-500/20 bg-teal-950/20 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
-          <div className="flex items-center gap-2">
-            <AlertCircle className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-            <span>
-              <strong>Échantillon de démonstration :</strong> {datasetConfig.description}
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setShowAddForm(!showAddForm)}
-              className="flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors"
-            >
-              <Plus className="w-3 h-3 text-teal-400" />
-              <span>Tester une valeur</span>
-            </button>
-            <button
-              onClick={handleResetData}
-              className="flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors"
-              title="Réinitialiser"
-            >
-              <RefreshCw className="w-3 h-3" />
-              <span>Réinitialiser</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Add Value Form */}
-        {showAddForm && (
-          <form
-            onSubmit={handleAddSample}
-            className="mt-3 p-3 rounded-lg border border-slate-800 bg-slate-900 flex flex-wrap items-center gap-2 text-xs"
-          >
-            <span className="text-slate-300 font-medium">Nouveau point :</span>
-            <input
-              type="text"
-              placeholder="Ex: Étudiant Q"
-              value={newItemLabel}
-              onChange={(e) => setNewItemLabel(e.target.value)}
-              className="px-2.5 py-1 rounded bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-xs"
-              required
-            />
-            <input
-              type="number"
-              step="0.1"
-              placeholder={`Valeur (${datasetConfig.unit})`}
-              value={newItemValue}
-              onChange={(e) => setNewItemValue(e.target.value)}
-              className="px-2.5 py-1 rounded bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-xs w-32"
-              required
-            />
-            <button
-              type="submit"
-              className="px-3 py-1 rounded bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold"
-            >
-              Calculer
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowAddForm(false)}
-              className="px-2.5 py-1 rounded bg-slate-800 text-slate-400"
-            >
-              Annuler
-            </button>
-          </form>
-        )}
-
-        {/* Statistical Metrics Strip - Compact */}
-        <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-          <div className="p-3 rounded-lg border border-slate-800 bg-slate-900/50">
-            <div className="text-[10px] font-mono text-slate-400 uppercase">Moyenne (x̄)</div>
-            <div className="mt-0.5 text-xl font-bold text-teal-400 font-mono tabular-nums">
-              {stats.mean}
-            </div>
-            <div className="text-[10px] text-slate-500">{datasetConfig.unit}</div>
-          </div>
-
-          <div className="p-3 rounded-lg border border-slate-800 bg-slate-900/50">
-            <div className="text-[10px] font-mono text-slate-400 uppercase">Médiane (Me)</div>
-            <div className="mt-0.5 text-xl font-bold text-cyan-400 font-mono tabular-nums">
-              {stats.median}
-            </div>
-            <div className="text-[10px] text-slate-500">Milieu 50%</div>
-          </div>
-
-          <div className="p-3 rounded-lg border border-slate-800 bg-slate-900/50">
-            <div className="text-[10px] font-mono text-slate-400 uppercase">Écart-Type (σ)</div>
-            <div className="mt-0.5 text-xl font-bold text-emerald-400 font-mono tabular-nums">
-              {stats.stdDev}
-            </div>
-            <div className="text-[10px] text-slate-500">Dispersion</div>
-          </div>
-
-          <div className="p-3 rounded-lg border border-slate-800 bg-slate-900/50">
-            <div className="text-[10px] font-mono text-slate-400 uppercase">Étendue</div>
-            <div className="mt-0.5 text-xl font-bold text-white font-mono tabular-nums">
-              {(stats.max - stats.min).toFixed(1)}
-            </div>
-            <div className="text-[10px] text-slate-500">[{stats.min} - {stats.max}]</div>
-          </div>
-
-          <div className="p-3 rounded-lg border border-slate-800 bg-slate-900/50">
-            <div className="text-[10px] font-mono text-slate-400 uppercase">Quartiles (IQR)</div>
-            <div className="mt-0.5 text-xl font-bold text-amber-300 font-mono tabular-nums">
-              {(stats.q3 - stats.q1).toFixed(1)}
-            </div>
-            <div className="text-[10px] text-slate-500">Q1:{stats.q1} · Q3:{stats.q3}</div>
-          </div>
-
-          <div className="p-3 rounded-lg border border-slate-800 bg-slate-900/50">
-            <div className="text-[10px] font-mono text-slate-400 uppercase">Taille (N)</div>
-            <div className="mt-0.5 text-xl font-bold text-slate-200 font-mono tabular-nums">
-              {stats.count}
-            </div>
-            <div className="text-[10px] text-slate-500">Observations</div>
-          </div>
-        </div>
-
-        {/* Visual Chart Container - Compact */}
-        <div className="mt-5 rounded-xl border border-slate-800 bg-slate-900/40 p-4 sm:p-5">
-          <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800">
-            <div>
-              <h3 className="text-sm font-semibold text-white flex items-center gap-1.5">
-                <BarChart3 className="w-4 h-4 text-teal-400" />
-                Distribution des observations — {datasetConfig.title}
-              </h3>
-            </div>
-            {activeItem && (
-              <div className="text-xs bg-slate-800 px-2.5 py-0.5 rounded text-slate-300">
-                {activeItem.label} : <strong className="text-teal-300">{activeItem.value}</strong>
-              </div>
-            )}
-          </div>
-
-          {/* SVG Responsive Histogram Bar Chart */}
-          <div className="relative w-full overflow-x-auto pb-2">
-            <div className="min-w-[560px] h-48 flex items-end gap-2.5 px-2 pt-6 relative">
-              {/* Mean reference dashed line */}
-              {chartMax > 0 && (
-                <div
-                  className="absolute left-0 right-0 border-b border-dashed border-teal-400/60 pointer-events-none z-10"
-                  style={{ bottom: `${(stats.mean / chartMax) * 100}%` }}
-                >
-                  <span className="absolute right-2 -bottom-4 text-[10px] font-mono text-teal-300 bg-slate-950 px-1 rounded border border-teal-500/30">
-                    x̄: {stats.mean}
-                  </span>
+        {/* Modular Split: 4 Editorial Indicator Squares (Left 4 Cols) + Chart Plate (Right 8 Cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left 4 Columns: 2x2 Architectural Squares */}
+          <div className="lg:col-span-4 grid grid-cols-2 gap-4">
+            <div className="aspect-square border border-[#20201E] bg-[#702D3A] text-[#F3EFE5] p-5 flex flex-col justify-between">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#F3EFE5]/80">
+                Moyenne (x̄)
+              </span>
+              <div>
+                <div className="font-editorial text-3xl sm:text-4xl font-bold tabular-nums leading-none">
+                  {stats.mean}
                 </div>
+                <div className="mt-1 text-xs font-mono text-[#D66B3D]">{datasetConfig.unit}</div>
+              </div>
+            </div>
+
+            <div className="aspect-square border border-[#20201E] bg-[#F3EFE5] text-[#20201E] p-5 flex flex-col justify-between">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#702D3A]">
+                Médiane (Me)
+              </span>
+              <div>
+                <div className="font-editorial text-3xl sm:text-4xl font-bold tabular-nums leading-none">
+                  {stats.median}
+                </div>
+                <div className="mt-1 text-xs font-mono text-[#20201E]/60">Seuil 50 %</div>
+              </div>
+            </div>
+
+            <div className="aspect-square border border-[#20201E] bg-[#F3EFE5] text-[#20201E] p-5 flex flex-col justify-between">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#D66B3D] font-semibold">
+                Écart-Type (σ)
+              </span>
+              <div>
+                <div className="font-editorial text-3xl sm:text-4xl font-bold tabular-nums leading-none">
+                  {stats.stdDev}
+                </div>
+                <div className="mt-1 text-xs font-mono text-[#20201E]/60">CV : {stats.cv}%</div>
+              </div>
+            </div>
+
+            <div className="aspect-square border border-[#20201E] bg-[#20201E] text-[#F3EFE5] p-5 flex flex-col justify-between">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#B8B1A5]">
+                IQR · Effectif
+              </span>
+              <div>
+                <div className="font-editorial text-3xl sm:text-4xl font-bold tabular-nums leading-none">
+                  {(stats.q3 - stats.q1).toFixed(1)}
+                </div>
+                <div className="mt-1 text-xs font-mono text-[#D66B3D]">N = {stats.count}</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right 8 Columns: Airy Histogram & Decision Synthesis */}
+          <div className="lg:col-span-8 border border-[#20201E] bg-[#F3EFE5] p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#B8B1A5]">
+                <div>
+                  <h3 className="font-editorial text-xl font-bold text-[#20201E]">
+                    {datasetConfig.title}
+                  </h3>
+                  <p className="text-xs text-[#20201E]/65 mt-0.5">{datasetConfig.description}</p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowAddForm(!showAddForm)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono uppercase font-semibold text-[#F3EFE5] bg-[#D66B3D] hover:bg-[#702D3A] transition-colors cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Ajouter</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleResetData}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono uppercase text-[#20201E] border border-[#20201E] hover:bg-[#20201E] hover:text-[#F3EFE5] transition-colors cursor-pointer"
+                    title="Réinitialiser l'échantillon"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Réinitialiser</span>
+                  </button>
+                </div>
+              </div>
+
+              {showAddForm && (
+                <form
+                  onSubmit={handleAddSample}
+                  className="mt-4 p-4 border border-[#20201E] bg-[#EAE4D7] flex flex-wrap items-center gap-3 text-xs"
+                >
+                  <input
+                    type="text"
+                    placeholder="Libellé (ex: Obs. 17)"
+                    value={newItemLabel}
+                    onChange={(e) => setNewItemLabel(e.target.value)}
+                    className="px-3 py-1.5 bg-[#F3EFE5] border border-[#20201E] text-[#20201E] placeholder-[#20201E]/45 font-mono focus:outline-none focus:border-[#D66B3D]"
+                    required
+                  />
+                  <input
+                    type="number"
+                    step="0.1"
+                    placeholder={`Valeur (${datasetConfig.unit})`}
+                    value={newItemValue}
+                    onChange={(e) => setNewItemValue(e.target.value)}
+                    className="px-3 py-1.5 bg-[#F3EFE5] border border-[#20201E] text-[#20201E] placeholder-[#20201E]/45 font-mono w-32 focus:outline-none focus:border-[#D66B3D]"
+                    required
+                  />
+                  <button
+                    type="submit"
+                    className="px-4 py-1.5 bg-[#20201E] text-[#F3EFE5] font-mono uppercase font-semibold cursor-pointer"
+                  >
+                    Calculer
+                  </button>
+                </form>
               )}
 
-              {/* Data Bars */}
-              {data.map((item) => {
-                const heightPercent = chartMax > 0 ? (item.value / chartMax) * 100 : 0;
-                const isAboveMean = item.value >= stats.mean;
-                const isSelected = activeItem?.id === item.id;
-
-                return (
-                  <div
-                    key={item.id}
-                    onClick={() => setActiveItem(item)}
-                    className="flex-1 flex flex-col items-center h-full justify-end group cursor-pointer"
-                  >
+              {/* Histogram */}
+              <div className="relative w-full overflow-x-auto mt-6 pb-2">
+                <div className="min-w-[500px] h-48 flex items-end gap-2 px-1 pt-8 border-b border-[#20201E] relative">
+                  {chartMax > 0 && (
                     <div
-                      className={`text-[9px] font-mono transition-opacity mb-0.5 ${
-                        isSelected ? 'opacity-100 text-teal-300 font-bold' : 'opacity-0 group-hover:opacity-100 text-slate-400'
-                      }`}
+                      className="absolute left-0 right-0 border-b-2 border-dashed border-[#D66B3D] pointer-events-none z-10"
+                      style={{ bottom: `${(stats.mean / chartMax) * 100}%` }}
                     >
-                      {item.value}
+                      <span className="absolute right-0 -top-6 text-[10px] font-mono font-semibold text-[#F3EFE5] bg-[#D66B3D] px-2 py-0.5">
+                        x̄ = {stats.mean}
+                      </span>
                     </div>
+                  )}
 
-                    <div
-                      className={`w-full max-w-[36px] rounded-t transition-all duration-200 ${
-                        isSelected
-                          ? 'bg-teal-400 shadow-md shadow-teal-500/30'
-                          : isAboveMean
-                          ? 'bg-teal-500/70 group-hover:bg-teal-400'
-                          : 'bg-cyan-600/60 group-hover:bg-cyan-500'
-                      }`}
-                      style={{ height: `${Math.max(heightPercent, 4)}%` }}
-                    />
+                  {data.map((item) => {
+                    const heightPercent = chartMax > 0 ? (item.value / chartMax) * 100 : 0;
+                    const isAboveMean = item.value >= stats.mean;
+                    const isSelected = activeItem?.id === item.id;
 
-                    <div className="mt-1 text-[9px] text-slate-400 truncate max-w-[42px] text-center font-mono">
-                      {item.label.replace('Étudiant ', 'E.').replace('Groupe ', 'G.')}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setActiveItem(item)}
+                        className="flex-1 flex flex-col items-center h-full justify-end group cursor-pointer focus:outline-none"
+                      >
+                        <div
+                          className={`text-[10px] font-mono mb-1 tabular-nums transition-opacity ${
+                            isSelected
+                              ? 'opacity-100 text-[#D66B3D] font-bold'
+                              : 'opacity-0 group-hover:opacity-100 text-[#20201E]'
+                          }`}
+                        >
+                          {item.value}
+                        </div>
 
-          {/* Automated Interpretation Engine - Streamlined */}
-          <div className="mt-4 pt-4 border-t border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div className="space-y-1">
-              <div className="font-semibold text-white uppercase text-[11px] flex items-center gap-1">
-                <Calculator className="w-3.5 h-3.5 text-teal-400" />
-                Interprétation statistique
+                        <div
+                          className={`w-full max-w-[30px] border border-[#20201E] transition-colors ${
+                            isSelected
+                              ? 'bg-[#D66B3D]'
+                              : isAboveMean
+                              ? 'bg-[#702D3A] group-hover:bg-[#D66B3D]'
+                              : 'bg-[#20201E] group-hover:bg-[#702D3A]'
+                          }`}
+                          style={{ height: `${Math.max(heightPercent, 5)}%` }}
+                        />
+
+                        <div className="mt-1.5 text-[9px] text-[#20201E]/70 truncate max-w-[40px] text-center font-mono">
+                          {item.label}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <p className="text-slate-300 leading-relaxed">
-                Moyenne de <strong>{stats.mean} {datasetConfig.unit}</strong> avec un écart-type de <strong>{stats.stdDev}</strong> (CV = {stats.cv}%). La dispersion est {stats.cv < 20 ? 'faible et homogène' : 'modérée'}.
-              </p>
             </div>
 
-            <div className="space-y-1 p-3 rounded-lg border border-slate-800 bg-slate-950/40">
-              <div className="font-semibold text-teal-300 uppercase text-[11px] flex items-center gap-1">
-                <TrendingUp className="w-3.5 h-3.5 text-teal-400" />
-                Aide à la décision
-              </div>
-              <p className="text-slate-300 leading-relaxed">
-                {currentDatasetKey === 'academic' ? (
-                  `50% des étudiants dépassent ${stats.median}. Recommandation : accompagner les profils situés sous Q1 (${stats.q1}).`
-                ) : (
-                  `Taux de présence régulier autour de la médiane de ${stats.median} séances.`
-                )}
-              </p>
+            {/* Clean Footer Interpretation */}
+            <div className="mt-5 pt-4 border-t border-[#B8B1A5] flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-[#20201E]/85">
+              <span>
+                {activeItem
+                  ? `Observation sélectionnée : ${activeItem.label} (${activeItem.value} ${datasetConfig.unit} — ${activeItem.category})`
+                  : currentDatasetKey === 'academic'
+                  ? `50 % des observations dépassent ${stats.median}${datasetConfig.unit} ; seuil Q1 à ${stats.q1}${datasetConfig.unit}.`
+                  : `Assiduité médiane de ${stats.median} séances ; seuil Q1 à ${stats.q1} séances.`}
+              </span>
+              <span className="font-mono text-xs text-[#702D3A]">
+                Min {stats.min} · Max {stats.max}
+              </span>
             </div>
           </div>
         </div>

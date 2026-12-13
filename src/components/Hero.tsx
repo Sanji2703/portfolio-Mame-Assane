@@ -1,183 +1,188 @@
-import React from 'react';
-import { ArrowRight, FileText, Mail, MapPin, CheckCircle2, Share2, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { ArrowRight, Download, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { downloadCvPdf } from '../utils/cvActions';
 
 interface HeroProps {
-  onOpenCv: () => void;
-  onOpenPublishGuide: () => void;
+  onOpenShareModal: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenCv, onOpenPublishGuide }) => {
-  return (
-    <section className="relative overflow-hidden pt-6 pb-10 lg:pt-8 lg:pb-14 border-b border-slate-800/60">
-      {/* Background ambient lighting */}
-      <div
-        className="pointer-events-none absolute -top-40 right-1/4 h-80 w-80 rounded-full bg-teal-500/10 blur-3xl"
-        aria-hidden="true"
-      />
+export const Hero: React.FC<HeroProps> = ({ onOpenShareModal }) => {
+  const shouldReduceMotion = useReducedMotion();
+  const [isDownloading, setIsDownloading] = useState(false);
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Split Screen 2-Column Hero */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Left Column: Typographic Hierarchy & Actions */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            {/* Unboxed Kicker Metadata */}
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-teal-400 mb-3 tracking-wide uppercase">
-              <span className="flex items-center gap-1 text-slate-300">
-                <MapPin className="w-3.5 h-3.5 text-teal-400" />
-                Dakar, Sénégal
-              </span>
-              <span aria-hidden="true" className="text-slate-600">·</span>
-              <span className="text-teal-300">SID · EMIA</span>
-              <span aria-hidden="true" className="text-slate-600">·</span>
-              <span className="text-emerald-400 font-semibold flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5" />
-                Maîtrise poussée de l'IA
-              </span>
+  const fadeProps = shouldReduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 12 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] as const },
+      };
+
+  const handleDownload = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (isDownloading) return;
+    setIsDownloading(true);
+    await downloadCvPdf(PERSONAL_INFO.cvPdfUrl, PERSONAL_INFO.cvDownloadFilename);
+    setIsDownloading(false);
+  };
+
+  return (
+    <section className="relative border-b border-[#20201E] bg-[#F3EFE5]">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10 pt-14 pb-20 lg:pt-24 lg:pb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left 6 Columns: Airy Editorial Masthead */}
+          <motion.div {...fadeProps} className="lg:col-span-6 space-y-8">
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#702D3A]">
+                <span>{PERSONAL_INFO.location}</span>
+                <span aria-hidden="true" className="text-[#B8B1A5]">·</span>
+                <button
+                  type="button"
+                  onClick={onOpenShareModal}
+                  className="underline underline-offset-4 decoration-[#D66B3D] hover:text-[#D66B3D] transition-colors cursor-pointer"
+                >
+                  assaneportfolio.netlify.app
+                </button>
+              </div>
+
+              <h1 className="font-editorial text-5xl sm:text-6xl xl:text-[4.5rem] font-bold text-[#20201E] leading-[1.02] tracking-tight text-balance">
+                Mame Assane{' '}
+                <span className="italic font-semibold text-[#702D3A]">Ndoye</span>
+              </h1>
             </div>
 
-            {/* Display Headline */}
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-[1.2]">
-              Mame Assane Ndoye
-              <span className="block mt-1 text-xl sm:text-2xl lg:text-3xl font-normal text-slate-300">
-                Statistique, Informatique & <span className="text-teal-400 font-semibold">IA générative avancée</span>
-              </span>
-            </h1>
-
-            {/* Lead Narrative Body */}
-            <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-              Étudiant en <strong>Statistique et Informatique Décisionnelle (SID)</strong> à l'<strong>EMIA</strong> (1ère année validée) et admis en <strong>LSIMAC Cybersécurité</strong> à l'Université numérique Cheikh Hamidou Kane.
+            <p className="text-lg sm:text-xl text-[#20201E] leading-relaxed max-w-xl">
+              Étudiant en <strong className="font-semibold">double licence</strong> — Cybersécurité (<span className="underline decoration-[#702D3A] decoration-2 underline-offset-4">SIMAC</span>) et Statistique &amp; Informatique Décisionnelle (<span className="underline decoration-[#D66B3D] decoration-2 underline-offset-4">SID</span>).
             </p>
 
-            <p className="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed max-w-2xl">
-              Pragmatique et rigoureux, j'exploite les technologies web, l'analyse de données et une <strong>capacité très poussée à utiliser l'IA</strong> pour résoudre des problématiques concrètes et accélérer la production technique.
+            <p className="text-sm sm:text-base text-[#20201E]/75 leading-relaxed max-w-lg">
+              {PERSONAL_INFO.cvHeadline}.
             </p>
 
-            {/* CTAs Cluster */}
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+            {/* Primary Actions */}
+            <div className="pt-2 flex flex-wrap items-center gap-3.5">
               <a
-                href="#projets"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-950 bg-teal-400 hover:bg-teal-300 transition-colors shadow-sm whitespace-nowrap"
+                href="#profil"
+                className="inline-flex items-center gap-2 px-5 py-3.5 text-xs font-mono uppercase tracking-wider font-semibold text-[#F3EFE5] bg-[#D66B3D] hover:bg-[#702D3A] transition-colors whitespace-nowrap"
               >
-                <span>Découvrir mes projets</span>
+                <span>Découvrir le profil</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
-              <button
-                onClick={onOpenCv}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors whitespace-nowrap"
+              <a
+                href={PERSONAL_INFO.cvPdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3.5 text-xs font-mono uppercase tracking-wider font-semibold text-[#F3EFE5] bg-[#702D3A] hover:bg-[#20201E] transition-colors whitespace-nowrap"
               >
-                <FileText className="w-4 h-4 text-teal-400" />
-                <span>Télécharger mon CV</span>
-              </button>
+                <span>Voir mon CV</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
 
               <a
-                href="#contact"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 border border-transparent hover:border-slate-800 transition-colors whitespace-nowrap"
+                href={PERSONAL_INFO.cvPdfUrl}
+                download={PERSONAL_INFO.cvDownloadFilename}
+                onClick={handleDownload}
+                className="inline-flex items-center gap-2 px-5 py-3.5 text-xs font-mono uppercase tracking-wider font-semibold text-[#20201E] border border-[#20201E] bg-[#F3EFE5] hover:bg-[#20201E] hover:text-[#F3EFE5] transition-colors whitespace-nowrap"
               >
-                <Mail className="w-4 h-4 text-slate-400" />
-                <span>Me contacter</span>
+                <Download className="w-4 h-4" />
+                <span>{isDownloading ? 'Téléchargement...' : 'Télécharger mon CV'}</span>
               </a>
             </div>
+          </motion.div>
 
-            {/* Public Link Quick Callout */}
-            <div className="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-3 text-xs text-slate-400">
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Lien public :</span>
-                <a
-                  href={PERSONAL_INFO.publicAppUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-teal-300 hover:text-teal-200 font-mono font-semibold underline underline-offset-4 decoration-teal-400/40"
-                >
-                  assaneportfolio.netlify.app
-                </a>
+          {/* Right 6 Columns: Geometric Modular Composition of Squares & Rectangles */}
+          <motion.div
+            {...(shouldReduceMotion
+              ? {}
+              : {
+                  initial: { opacity: 0 },
+                  animate: { opacity: 1 },
+                  transition: { duration: 0.55, delay: 0.1 },
+                })}
+            className="lg:col-span-6"
+          >
+            <div className="grid grid-cols-4 gap-3 sm:gap-4 max-w-lg mx-auto lg:ml-auto lg:mr-0">
+              {/* Large Square: Portrait (3x3) */}
+              <div className="col-span-3 row-span-3 aspect-square border border-[#20201E] bg-[#EAE4D7] p-2.5">
+                <div className="h-full w-full overflow-hidden border border-[#20201E] bg-[#B8B1A5]/25">
+                  <img
+                    src={PERSONAL_INFO.portraitImage}
+                    alt="Portrait de Mame Assane Ndoye"
+                    className="h-full w-full object-cover object-[center_18%] grayscale-[10%] contrast-[1.03]"
+                    referrerPolicy="no-referrer"
+                    loading="eager"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (!target.src.includes('WhatsApp_Image')) {
+                        target.src = '/assets/aistudio/WhatsApp_Image_2026-10-27_at_03.58.02_07ca6d29.jpeg';
+                      }
+                    }}
+                  />
+                </div>
               </div>
-              <button
-                onClick={onOpenPublishGuide}
-                className="inline-flex items-center gap-1 text-slate-400 hover:text-teal-300 transition-colors"
-                title="Partager le lien"
+
+              {/* Vertical Bordeaux Rectangle (1x2): UN-CHK SIMAC */}
+              <a
+                href="#parcours"
+                className="col-span-1 row-span-2 border border-[#20201E] bg-[#702D3A] text-[#F3EFE5] p-3 flex flex-col justify-between hover:bg-[#5B232E] transition-colors"
               >
-                <Share2 className="w-3.5 h-3.5 text-teal-400" />
-                <span>Partager</span>
-              </button>
-            </div>
-          </div>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#F3EFE5]/75">
+                  UN-CHK
+                </span>
+                <div>
+                  <div className="font-editorial text-2xl sm:text-3xl font-bold leading-none">L2</div>
+                  <div className="mt-1 text-[11px] font-mono uppercase tracking-wider">SIMAC</div>
+                </div>
+              </a>
 
-          {/* Right Column: Compact Visual Container */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center">
-            <div className="w-full max-w-sm rounded-xl border border-slate-800 bg-[#0d1629]/80 p-4 backdrop-blur-sm shadow-lg">
-              {/* Photo Frame */}
-              <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-slate-900 border border-slate-700/60 shadow-inner">
-                <img
-                  src={PERSONAL_INFO.portraitImage}
-                  alt="Portrait de Mame Assane Ndoye"
-                  className="h-full w-full object-cover object-[center_20%] transition-transform duration-300 hover:scale-[1.02]"
-                  referrerPolicy="no-referrer"
-                  loading="eager"
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    if (target.src !== window.location.origin + '/assets/aistudio/WhatsApp_Image_2026-10-27_at_03.58.02_07ca6d29.jpeg') {
-                      target.src = '/assets/aistudio/WhatsApp_Image_2026-10-27_at_03.58.02_07ca6d29.jpeg';
-                    }
-                  }}
-                />
-                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0b1120] to-transparent opacity-85" />
-                <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px] text-slate-300 font-medium">
-                  <span className="flex items-center gap-1 bg-black/70 backdrop-blur-md px-2 py-0.5 rounded border border-white/10">
-                    <span className="w-1.5 h-1.5 rounded-full bg-teal-400" />
-                    Dakar · SID
-                  </span>
-                  <span className="bg-black/70 backdrop-blur-md px-2 py-0.5 rounded border border-white/10 text-teal-300 font-mono">
-                    EMIA
-                  </span>
+              {/* Burnt Orange Square (1x1): EMIA SID */}
+              <a
+                href="#parcours"
+                className="col-span-1 row-span-1 aspect-square border border-[#20201E] bg-[#D66B3D] text-[#F3EFE5] p-3 flex flex-col justify-between hover:bg-[#20201E] transition-colors"
+              >
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#F3EFE5]/85">
+                  EMIA
+                </span>
+                <div>
+                  <div className="font-editorial text-xl sm:text-2xl font-bold leading-none">L2</div>
+                  <div className="text-[10px] font-mono uppercase">SID</div>
+                </div>
+              </a>
+
+              {/* Horizontal Sand Rectangle (2x1): Domains */}
+              <div className="col-span-2 row-span-1 border border-[#20201E] bg-[#EAE4D7] px-4 py-3 flex flex-col justify-between">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#702D3A]">
+                  Positionnement
+                </span>
+                <div className="font-editorial text-sm sm:text-base font-bold text-[#20201E]">
+                  Données · Systèmes · Cyber
                 </div>
               </div>
 
-              {/* Verified Credentials Highlights Underneath */}
-              <div className="mt-3 space-y-1.5 text-xs">
-                <div className="flex items-start gap-2 text-slate-300">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 mt-0.5 shrink-0" />
-                  <div>
-                    <strong className="text-white font-medium">1ère Année SID Validée</strong> — EMIA
-                  </div>
-                </div>
-                <div className="flex items-start gap-2 text-slate-300">
-                  <Sparkles className="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" />
-                  <div>
-                    <strong className="text-white font-medium">Capacité poussée en IA</strong> — Prompt & Productivité
-                  </div>
-                </div>
-                <div className="flex items-start gap-2 text-slate-300">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 mt-0.5 shrink-0" />
-                  <div>
-                    <strong className="text-white font-medium">Admission LSIMAC</strong> — UN-CHK
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+              {/* Cream Spacer Square (1x1): Stage */}
+              <a
+                href="#contact"
+                className="col-span-1 row-span-1 aspect-square border border-[#20201E] bg-[#F3EFE5] p-3 flex flex-col justify-between hover:bg-[#EAE4D7] transition-colors"
+              >
+                <span className="text-[10px] font-mono uppercase text-[#20201E]/60">Objectif</span>
+                <span className="text-xs font-mono font-semibold text-[#702D3A] leading-tight">
+                  Stage Data
+                </span>
+              </a>
 
-        {/* 4-Item Compact KPI Strip */}
-        <div className="mt-8 pt-6 border-t border-slate-800/80 grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="p-3 rounded-lg border border-slate-800/80 bg-slate-900/40">
-            <div className="text-xl font-bold text-teal-400 font-mono tabular-nums">1ère Année</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Validée en Statistique (EMIA)</div>
-          </div>
-          <div className="p-3 rounded-lg border border-slate-800/80 bg-slate-900/40">
-            <div className="text-xl font-bold text-emerald-400 font-mono">IA Avancée</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Usage quotidien & prompt engineering</div>
-          </div>
-          <div className="p-3 rounded-lg border border-slate-800/80 bg-slate-900/40">
-            <div className="text-xl font-bold text-cyan-400 font-mono tabular-nums">50+ Élèves</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Encadrés au Vovinam (Gendarmerie)</div>
-          </div>
-          <div className="p-3 rounded-lg border border-slate-800/80 bg-slate-900/40">
-            <div className="text-xl font-bold text-white font-mono">Dakar, SN</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Disponible pour stage junior</div>
-          </div>
+              {/* Ink Dark Square (1x1): Projets */}
+              <a
+                href="#projets"
+                className="col-span-1 row-span-1 aspect-square border border-[#20201E] bg-[#20201E] text-[#F3EFE5] p-3 flex flex-col justify-between hover:bg-[#702D3A] transition-colors"
+              >
+                <ArrowUpRight className="w-4 h-4 text-[#D66B3D] self-end" />
+                <span className="text-xs font-mono uppercase tracking-wider">Projets</span>
+              </a>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
